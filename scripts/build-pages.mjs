@@ -407,6 +407,12 @@ const products = [
     dir: "shopware-connector",
     title: "Magento 2 Shopware Connector",
     description: "User guide for installing, configuring, and managing the Webkul Magento 2 Shopware Connector extension — multi-store synchronization, category mapping, order status mapping, and queue-based product & order imports.",
+  },
+  {
+    slug: "gst-india",
+    dir: "gst-india",
+    title: "Magento 2 GST India",
+    description: "User guide for installing, configuring, and managing the Webkul Magento 2 GST India extension.",
   }
 ];
 
