@@ -419,6 +419,12 @@ const products = [
     dir: "telr-payment-gateway",
     title: "Magento 2 Telr Payment Gateway",
     description: "User guide for installing, configuring, and managing the Webkul Magento 2 Telr Payment Gateway extension.",
+  },
+  {
+    slug: "hetzner-object-storage",
+    dir: "hetzner-object-storage",
+    title: "Magento 2 Hetzner Object Storage",
+    description: "User guide for installing, configuring, and managing the Webkul Magento 2 Hetzner Object Storage.",
   }
 ];
 
@@ -478,7 +484,8 @@ const rewriteProductUrls = (dir, slug) => {
     "graphql",
     "frontend",
     "credentials",
-    "firebase"
+    "firebase",
+    "cli"
   ].join("|");
 
   const rewriteFile = (file) => {
