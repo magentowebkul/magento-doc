@@ -413,6 +413,12 @@ const products = [
     dir: "gst-india",
     title: "Magento 2 GST India",
     description: "User guide for installing, configuring, and managing the Webkul Magento 2 GST India extension.",
+  },
+  {
+    slug: "telr-payment-gateway",
+    dir: "telr-payment-gateway",
+    title: "Magento 2 Telr Payment Gateway",
+    description: "User guide for installing, configuring, and managing the Webkul Magento 2 Telr Payment Gateway extension.",
   }
 ];
 
