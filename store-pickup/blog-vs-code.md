@@ -1,0 +1,19 @@
+# Store Pickup blog and source comparison
+
+Reviewed the [original Webkul blog](https://webkul.com/blog/magento2-collection-points-store-pickup/) against the Luma CE source for **5.0.2-p1**.
+
+| Blog coverage | What the current guide uses | Source in `Webkul/StorePickup` |
+|---|---|---|
+| Base price and fixed or percentage handling fees | One **Default Pickup Price** and an independent **Sort Order**. The carrier and checkout quote both read the configured price. | `etc/adminhtml/system.xml`, `etc/config.xml`, `Model/Carrier.php`, `Plugin/Quote/SaveToQuote.php` |
+| Google Maps implies the map, places search, and distance setup | The carrier offers OpenStreetMap by default or Google Maps with a carrier API key. Radius is 1–50 km, and latitude, longitude, and zoom are configurable. Magento Inventory distance-provider settings are separate. The helper can fall back to straight-line distance. | `Model/Config.php`, `Model/Source/MapProvider.php`, `Helper/Data.php` |
+| A separate address-search switch and the **Pickup Stores** browsing menu | The current carrier has a dedicated landing page switch and storefront header and footer links. The locator uses the configured map provider. | `etc/adminhtml/system.xml`, `view/frontend/layout/default.xml`, `Controller/Stores/Locator.php` |
+| Three Admin submenu items | **Configurations** and **Support** supplement the store, order, and holiday screens. Carrier activation and permissions affect menu access. | `etc/adminhtml/menu.xml`, `etc/acl.xml` |
+| Older store form and **Urgent Closed** | **Pickup Instructions**, **Internal Admin Notes**, **Manager Username**, **Temporary Emergency Closure**, and current form sections. | `view/adminhtml/ui_component/store_pickup_form.xml` |
+| Basic store assignment | Pickup eligibility evaluates product assignments and available quantities. | `Model/Carrier.php`, `Helper/Data.php`, `Ui/DataProvider/Product/Form/Modifier/ProductAssign.php` |
+| Basic orders grid and manual scheduling form | Store and pickup status filters, ready time, deadline, handover date, order toolbar scheduling, and validation against operating hours. | `view/adminhtml/ui_component/store_pickup_order_listing.xml`, `Plugin/Block/Adminhtml/Order/View.php`, `Model/ScheduleCalculator.php` |
+| Customer schedule email and simple order display | Configurable scheduling and handover emails, a store notification, current customer and guest order details, and the six-digit code used for handover. | `etc/email_templates.xml`, `Observer/Email/OrderSetTemplateVars.php`, `Plugin/Sales/Model/Service/NotifyPickupStore.php`, `Controller/Order/` |
+| No counter handover or role-scoped manager workflow | **Store Pickup Handover (OTP)**, manager provisioning, welcome email, scoped store orders, and shipment restrictions. Successful handover completes the order without creating a shipment in this version. | `Model/StoreManagerAccountService.php`, `Controller/Adminhtml/Order/`, `Helper/Data.php`, `Plugin/Order/PreventCanShipPlugin.php` |
+| No expiry automation | Auto-scheduling defaults on with 24 hours. The hourly job attempts cancellation and can attempt credit memo refunds for eligible orders. | `etc/crontab.xml`, `etc/config.xml`, `Cron/CancelExpiredOrders.php`, `Observer/SavePickupOrderRecord.php` |
+| No GraphQL | Checkout store choices and an order pickup-store query are documented from the schema. | `etc/schema.graphqls`, `Model/Resolver/`, `Model/StoresRepository.php` |
+
+The earlier Magento store-form, map, checkout, scheduling, and order views have changed. The guide reuses only the blog images for the holiday form and store-assignment selector, whose controls still match the source. The original blog has no Google Cloud account-creation screenshots. The walkthrough uses the public Google signup page and Google Codelabs with attribution.

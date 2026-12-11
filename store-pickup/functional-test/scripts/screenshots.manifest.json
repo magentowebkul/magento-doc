@@ -1,0 +1,267 @@
+{
+  "defaults": {
+    "viewport": {
+      "width": 1920,
+      "height": 1200
+    },
+    "deviceScaleFactor": 2,
+    "formats": [
+      {
+        "suffix": "",
+        "width": 1920,
+        "quality": 95
+      },
+      {
+        "suffix": "@1x",
+        "width": 1480,
+        "quality": 92
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "id": "carrier-settings",
+      "spec": "settings-config"
+    },
+    {
+      "id": "maps-settings",
+      "spec": "settings-config",
+      "group": "maps",
+      "options": {
+        "map_provider": "google_map"
+      }
+    },
+    {
+      "id": "landing-page-settings",
+      "spec": "settings-config",
+      "group": "landing_page"
+    },
+    {
+      "id": "scheduling-settings",
+      "spec": "settings-config",
+      "group": "scheduling",
+      "options": {
+        "enable_auto_schedule": "1",
+        "auto_cancel_expired": "1"
+      }
+    },
+    {
+      "id": "email-settings",
+      "spec": "settings-config",
+      "group": "email_notifications",
+      "options": {
+        "enable_scheduling_email": "1",
+        "enable_handover_email": "1"
+      }
+    },
+    {
+      "id": "country-settings",
+      "spec": "settings-config",
+      "group": "applicability",
+      "options": {
+        "sallowspecific": "1",
+        "showmethod": "1"
+      }
+    },
+    {
+      "id": "new-holiday",
+      "spec": "manual",
+      "source": "https://webkul.com/blog/user-guide-for-magento2-store-pickup/"
+    },
+    {
+      "id": "assign-pickup-stores",
+      "spec": "manual",
+      "source": "https://webkul.com/blog/user-guide-for-magento2-store-pickup/"
+    },
+    {
+      "id": "google-account",
+      "spec": "manual",
+      "source": "https://accounts.google.com/signup"
+    },
+    {
+      "id": "google-cloud-project",
+      "spec": "manual",
+      "source": "https://codelabs.developers.google.com/call-apis-from-a-google-cloud-project"
+    },
+    {
+      "id": "google-cloud-billing",
+      "spec": "manual",
+      "source": "https://codelabs.developers.google.com/codelabs/cloud-codelab-credits"
+    },
+    {
+      "id": "google-api-library",
+      "spec": "manual",
+      "source": "https://codelabs.developers.google.com/call-apis-from-a-google-cloud-project"
+    },
+    {
+      "id": "google-create-key",
+      "spec": "manual",
+      "source": "https://codelabs.developers.google.com/instavibe-adk-multi-agents/instructions"
+    },
+    {
+      "id": "checkout-store-picker",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, guest checkout store selector"
+    },
+    {
+      "id": "checkout-cart",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 21-mixed-assignments-cart"
+    },
+    {
+      "id": "guest-shipping-address",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 02-address-search"
+    },
+    {
+      "id": "guest-pickup-location",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 07-selection"
+    },
+    {
+      "id": "guest-review-payment",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 09-payment-review"
+    },
+    {
+      "id": "guest-order-confirmation",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 10-place-order"
+    },
+    {
+      "id": "customer-saved-address",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-address-book-choice"
+    },
+    {
+      "id": "customer-store-picker",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 13-customer-saved-address-picker"
+    },
+    {
+      "id": "customer-review-payment",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-address-book-payment"
+    },
+    {
+      "id": "customer-order-confirmation",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-existing-address-order"
+    },
+    {
+      "id": "customer-address-book",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-existing-address-saved"
+    },
+    {
+      "id": "customer-edit-address",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-existing-map-before"
+    },
+    {
+      "id": "customer-address-map-search",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-existing-map-search"
+    },
+    {
+      "id": "customer-new-checkout-address",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 19-new-address"
+    },
+    {
+      "id": "assign-products",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Assign Products grid"
+    },
+    {
+      "id": "store-locator-search",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 29-locator-parity-start"
+    },
+    {
+      "id": "store-locator-results",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 29-locator-parity-results"
+    },
+    {
+      "id": "manage-stores-form",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, New Store form"
+    },
+    {
+      "id": "pickup-scheduled-email",
+      "spec": "manual",
+      "source": "Store Pickup Luma checkout audit, 27-email-scheduled"
+    },
+    {
+      "id": "manage-stores-grid",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Manage Stores grid"
+    },
+    {
+      "id": "manage-store-address",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Store Address form"
+    },
+    {
+      "id": "store-manager-contact",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Contact Info form"
+    },
+    {
+      "id": "manage-store-hours",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Store Timing form"
+    },
+    {
+      "id": "manage-store-holidays",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Store Holidays form"
+    },
+    {
+      "id": "manage-store-save",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Save Store actions"
+    },
+    {
+      "id": "pickup-order-complete-status",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Picked Up order status"
+    },
+    {
+      "id": "pickup-orders-grid",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Pickup Stores Orders grid"
+    },
+    {
+      "id": "pickup-order-actions",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Store Pickup order toolbar"
+    },
+    {
+      "id": "pickup-schedule-dialog",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Schedule / Mark Order Ready for Pickup dialog"
+    },
+    {
+      "id": "pickup-order-invoice-action",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Invoice action"
+    },
+    {
+      "id": "pickup-invoice-form",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, Submit Invoice button"
+    },
+    {
+      "id": "pickup-handover-dialog",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, OTP handover modal"
+    },
+    {
+      "id": "manage-stores-saved-list",
+      "spec": "manual",
+      "source": "Magento Admin on the local Luma CE stack, populated Manage Stores grid"
+    }
+  ]
+}

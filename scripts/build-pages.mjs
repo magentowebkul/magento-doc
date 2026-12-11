@@ -431,7 +431,13 @@ const products = [
     dir: "background-removal",
     title: "Magento 2 Image Background Removal",
     description: "User guide for installing, configuring, and managing the Webkul Magento 2 Image Background Removal.",
-  }
+  },
+  {
+    slug: "store-pickup",
+    dir: "store-pickup",
+    title: "Magento 2 Store Pickup",
+    description: "User guide for configuring pickup locations, managing orders, and verifying in-store handover.",
+  },
 ];
 
 const run = (command, args, options = {}) => {
