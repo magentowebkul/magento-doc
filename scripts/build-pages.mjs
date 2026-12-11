@@ -425,6 +425,12 @@ const products = [
     dir: "hetzner-object-storage",
     title: "Magento 2 Hetzner Object Storage",
     description: "User guide for installing, configuring, and managing the Webkul Magento 2 Hetzner Object Storage.",
+  },
+  {
+    slug: "background-removal",
+    dir: "background-removal",
+    title: "Magento 2 Image Background Removal",
+    description: "User guide for installing, configuring, and managing the Webkul Magento 2 Image Background Removal.",
   }
 ];
 
