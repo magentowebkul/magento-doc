@@ -444,6 +444,12 @@ const products = [
     title: "Magento 2 ShipRocket Shipping",
     description: "User guide for installing, configuring, and managing Webkul Magento 2 ShipRocket Shipping extension.",
   },
+  {
+    slug: "magento2-cloudflare-turnstile",
+    dir: "magento2-cloudflare-turnstile",
+    title: "Magento 2 Cloudflare Turnstile",
+    description: "User guide for configuring and using the Webkul Magento 2 Cloudflare Turnstile.",
+  },
 ];
 
 const run = (command, args, options = {}) => {
