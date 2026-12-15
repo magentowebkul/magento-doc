@@ -438,6 +438,12 @@ const products = [
     title: "Magento 2 Store Pickup",
     description: "User guide for configuring pickup locations, managing orders, and verifying in-store handover.",
   },
+  {
+    slug: "shiprocket",
+    dir: "shiprocket",
+    title: "Magento 2 ShipRocket Shipping",
+    description: "User guide for installing, configuring, and managing Webkul Magento 2 ShipRocket Shipping extension.",
+  },
 ];
 
 const run = (command, args, options = {}) => {
