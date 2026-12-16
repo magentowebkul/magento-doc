@@ -6,14 +6,14 @@
 
 ## How Cancellation Sync Works
 
-1. **Order Cancellation (`order_cancel_after`):**
+1. **Order Cancellation:**
    * When Admin clicks **Cancel** on a Magento order (`Sales > Orders > View > Cancel`) that was placed with ShipRocket:
-   * The module collects any `shiprocket_order_id`s and ShipRocket AWB tracking numbers from the order's shipments.
-   * It calls ShipRocket's **Cancel AWB** (`/orders/cancel/shipment/awbs`) and **Cancel Order** (`/orders/cancel`) APIs.
+   * The module collects any linked ShipRocket order IDs and AWB tracking numbers from the order's shipments.
+   * It automatically cancels both the AWB and the order in ShipRocket.
    * The cancellation result is logged to `var/log/shiprocket.log`, added to the order's **Comments History**, and displayed as an Admin notification.
 
 2. **Direct Shipment Deletion:**
-   * If a shipment entity is deleted via `ShipmentRepositoryInterface::delete()`, the module cancels the associated ShipRocket AWB and order before deletion.
+   * If a shipment is deleted in Magento, the module cancels the associated ShipRocket AWB and order before deletion.
 
 ::: tip Wallet Refund
 When an AWB is canceled before courier pickup, ShipRocket refunds the deducted shipping charge back to your ShipRocket wallet.

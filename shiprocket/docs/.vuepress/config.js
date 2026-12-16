@@ -73,7 +73,6 @@ export default defineUserConfig({
           children: [
             { text: "Shipment & Label Generation", link: "/admin/shipment-labels.html" },
             { text: "Order & AWB Cancellation", link: "/admin/order-cancellation.html" },
-            { text: "Admin Order Creation", link: "/admin/create-order.html" },
           ],
         },
         {

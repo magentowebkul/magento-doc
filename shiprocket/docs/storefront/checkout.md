@@ -18,6 +18,6 @@ Customers see real-time ShipRocket courier options directly on the Storefront Ca
 
 4. **Phone Validation & Courier Persistence:**
    * Clicking **Next** validates both shipping and billing phone numbers.
-   * The selected courier's `wk_courier_id` is passed via checkout extension attributes, saved on the **Quote**, and copied onto the **Sales Order** upon **Place Order**.
+   * The selected ShipRocket courier is saved with the order so Admin can generate the matching AWB and label during fulfillment.
 
 ![Customer Order Details](/images/customer-order-view.png)
