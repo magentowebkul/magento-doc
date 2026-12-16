@@ -8,11 +8,10 @@ Before deploying **Magento 2 ShipRocket Shipping**, verify that your server envi
 
 | Component | Supported Version | Notes |
 | :--- | :--- | :--- |
-| **Magento Open Source (CE)** | 2.4.x – 2.4.9 | Tested on **Magento 2.4.9** |
-| **Adobe Commerce (EE)** | 2.4.x – 2.4.9 | Tested on **Adobe Commerce 2.4.9** |
-| **PHP Version** | PHP 8.1, 8.2, 8.3, 8.4, 8.5 | Tested on **PHP 8.5.13** |
-| **Database** | MySQL 8.0+ / MariaDB 10.4+ | Declarative schema (`db_schema.xml`) |
-| **HTTP Client** | `guzzlehttp/guzzle` `^7.0` & PHP `ext-curl` | Required for ShipRocket API and PDF label download |
+| **Magento Open Source (CE)** | 2.4.4 – 2.4.9 | Compatible with **Magento 2.4.4 – 2.4.9** |
+| **Adobe Commerce (EE)** | 2.4.4 – 2.4.9 | Compatible with **Adobe Commerce 2.4.4 – 2.4.9** |
+| **PHP Version** | PHP 8.1, 8.2, 8.3, 8.4, 8.5 | Compatible with **PHP 8.1 – 8.5** |
+| **Database** | MySQL 8.0+ / MariaDB 10.4+ | Standard Magento 2 database |
 
 ---
 

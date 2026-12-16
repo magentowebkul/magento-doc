@@ -19,7 +19,7 @@ graph TD
     D1 --> E[Display Live Courier Rates in Checkout]
     D2 --> E
     E --> F[Shopper Selects Courier & Places Order]
-    F --> G[Save wk_courier_id on Quote & Sales Order]
+    F --> G[Save Selected Courier on Order]
     G --> H[Admin Creates Shipment with Shipping Label]
     H --> I[Create ShipRocket Order -> Assign AWB -> Download Label PDF]
     I --> J[Customer Tracks Shipment in Live Popup]

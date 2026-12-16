@@ -33,7 +33,7 @@ php bin/magento module:enable Webkul_ShipRocket
 ```
 
 ### 2. Upgrade Database Schema
-Applies `etc/db_schema.xml` (`wk_courier_id` on `quote` and `sales_order`, `shiprocket_order_id` and `shiprocket_shipment_id` on `sales_shipment`):
+Run the Magento upgrade command to register the module and apply its database updates:
 
 ```bash
 php bin/magento setup:upgrade

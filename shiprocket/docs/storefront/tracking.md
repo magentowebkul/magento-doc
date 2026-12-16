@@ -13,12 +13,10 @@ Once a shipment and AWB number are generated, both customers and administrators 
 
 ## Information Displayed in Tracking Popup
 
-The tracking popup calls ShipRocket's `/courier/track/awb/{awb}` API and displays:
+The tracking popup fetches live tracking updates from ShipRocket for the shipment's AWB number and displays:
 
 - **Tracking Number** (AWB code)
 - **Carrier** (`Webkul ShipRocket Shipping`)
 - **Current Status** (mapped from ShipRocket numeric status codes, e.g., *Shipped*, *In Transit*, *Out For Delivery*, *Delivered*, *RTO Initiated*)
 - **Tracking URL** (direct ShipRocket tracking link)
 - **Scan History:** Date/time, hub location, activity, and status label for each checkpoint
-
-![ShipRocket Tracking Popup](/images/tracking-popup.webp)

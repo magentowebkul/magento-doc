@@ -77,7 +77,6 @@ actions:
 <a href="/configuration/international-shipping.html">International Shipping</a>
 <a href="/admin/shipment-labels.html">Shipment & Label Generation</a>
 <a href="/admin/order-cancellation.html">Order & AWB Cancellation</a>
-<a href="/admin/create-order.html">Admin Order Creation</a>
 </nav>
 </div>
 

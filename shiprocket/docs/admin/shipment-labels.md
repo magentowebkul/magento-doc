@@ -11,12 +11,13 @@ When an order is placed using a ShipRocket courier, Admin generates the ShipRock
 ![Admin Order View](/images/admin-order-view.png)
 
 2. Click **Ship** in the top action bar.
-3. Under **Shipping Information**, check **Create Shipping Label**.
-4. Click **Submit Shipment** to open the **Create Packages** modal.
-5. Click **Add Products to Package**, select the items, and enter package **Weight** and **Length / Width / Height** (automatically converted to `kg` and `cm`; dimensions default to `0.5 cm` if left at `0`).
-6. Click **Save** in the **Create Packages** modal.
+3. Under **Shipment Options**, check **Create Shipping Label** and click **Submit Shipment...** to open the **Create Packages** modal.
 
-![Create Shipment & Package](/images/order-shipment.webp)
+![New Shipment — Create Shipping Label](/images/admin-new-shipment.png)
+
+4. Click **Add Products to Package**, select the items, enter package **Weight** and **Length / Width / Height** (automatically converted to `kg` and `cm`; dimensions default to `0.5 cm` if left at `0`), and click **Save**.
+
+![Create Packages Modal](/images/admin-create-packages.png)
 
 ---
 
@@ -25,15 +26,15 @@ When an order is placed using a ShipRocket courier, Admin generates the ShipRock
 ```mermaid
 sequenceDiagram
     participant Admin as Magento Admin
-    participant SR as ShipRocket API
-    Admin->>SR: 1. POST /orders/create/adhoc (or /international)
-    SR-->>Admin: Returns shiprocket_order_id & shiprocket_shipment_id
-    Admin->>SR: 2. POST /courier/assign/awb (with saved wk_courier_id)
+    participant SR as ShipRocket
+    Admin->>SR: 1. Create Domestic or International Order
+    SR-->>Admin: Returns ShipRocket Order & Shipment ID
+    Admin->>SR: 2. Assign AWB for Selected Courier
     SR-->>Admin: Returns AWB Tracking Number
-    Admin->>SR: 3. POST /courier/generate/label/
+    Admin->>SR: 3. Request Shipping Label PDF
     SR-->>Admin: Returns PDF Label URL
     Admin->>SR: 4. Download PDF Label
-    Admin-->>Admin: Save AWB, Label PDF, shiprocket_order_id & shiprocket_shipment_id
+    Admin-->>Admin: Attach AWB & Label PDF to Magento Shipment
 ```
 
 1. **Print Shipping Label:** Open **Sales > Shipments > View** and click **Print Shipping Label** to download the official ShipRocket PDF label.
