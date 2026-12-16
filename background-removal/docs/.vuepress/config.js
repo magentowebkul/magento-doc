@@ -14,6 +14,16 @@ export default defineUserConfig({
 
   head: [["link", { rel: "icon", href: "/favicon.ico" }]],
 
+  extendsPage(page) {
+    const template = page.sfcBlocks.template;
+    if (!page.filePathRelative || page.frontmatter.home || !template) return;
+
+    // Give browser readers the guide body without the theme's navigation or page actions.
+    template.contentStripped = `<article>${template.contentStripped}</article>`;
+    page.frontmatter.head ??= [];
+    page.frontmatter.head.push(["meta", { property: "og:type", content: "article" }]);
+  },
+
   bundler: webpackBundler({
     chainWebpack: (config) => {
       config.merge({
