@@ -450,6 +450,12 @@ const products = [
     title: "Magento 2 Cloudflare Turnstile",
     description: "User guide for configuring and using the Webkul Magento 2 Cloudflare Turnstile.",
   },
+  {
+    slug: "magento2-power-bi-connector",
+    dir: "magento2-power-bi-connector",
+    title: "Magento 2 Power BI Connector",
+    description: "User guide for configuring and using the Webkul Magento 2 Power BI Connector.",
+  },
 ];
 
 const run = (command, args, options = {}) => {
