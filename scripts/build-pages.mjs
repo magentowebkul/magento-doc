@@ -456,6 +456,12 @@ const products = [
     title: "Magento 2 Power BI Connector",
     description: "User guide for configuring and using the Webkul Magento 2 Power BI Connector.",
   },
+  {
+    slug: "magento2-otp",
+    dir: "magento2-otp",
+    title: "Magento 2 OTP",
+    description: "User guide for configuring and using the Webkul Magento 2 OTP.",
+  },
 ];
 
 const run = (command, args, options = {}) => {
