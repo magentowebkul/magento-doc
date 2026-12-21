@@ -44,6 +44,7 @@ The table appears in the grid with the status **To Publish**.
 | Shipping | Shipping details of orders |
 | Payment Gateways | Payment methods used in orders |
 | Inventory | Product stock |
+| [Abandoned Carts](/data/abandoned-carts.md) | One row per qualifying cart. Use a dedicated table because each export replaces all rows. |
 
 ---
 

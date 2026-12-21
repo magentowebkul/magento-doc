@@ -2,7 +2,11 @@
 
 ## What store data can I send to Power BI?
 
-Orders, invoices, order line items, products, categories, customers, coupons, refunds, reviews, tax, shipping, payment methods and inventory.
+Orders, invoices, order line items, products, categories, customers, coupons, refunds, reviews, tax, shipping, payment methods, inventory and [Abandoned Carts](/data/abandoned-carts.md).
+
+## Why does a cart appear later than the inactivity period?
+
+The timer starts at the last saved update to the whole cart. A one-hour threshold makes a cart updated at 10:30 AM eligible at 11:30 AM. With hourly refreshes on the hour, it first appears at noon if it still qualifies. [Try the timer](/data/abandoned-carts.md#try-the-timer).
 
 ## What accounts do I need?
 
@@ -30,7 +34,7 @@ Every hour, every day or every week, at the start time you choose. You can also 
 
 ## What happens if a data push fails?
 
-It is added to the [Retry Queue](/monitoring/retry-queue.md) and tried again up to 5 times. You can also retry it yourself.
+For [Abandoned Carts](/data/abandoned-carts.md), correct the error and rerun the full export. Other queued pushes go to the [Retry Queue](/monitoring/retry-queue.md) and are tried again up to 5 times. You can also retry it yourself.
 
 ## Can I see Power BI reports without leaving Magento?
 

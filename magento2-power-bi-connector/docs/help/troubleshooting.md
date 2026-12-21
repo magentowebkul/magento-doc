@@ -24,7 +24,7 @@
 2. Make sure the dataset is **Published**. See [Datasets](/data/datasets.md).
 3. Check the profile's **Target Workspace**, **Target Dataset** and **Target Table Name**. See [Load Profiles](/data/load-profiles.md).
 4. Open [Sync Logs](/monitoring/sync-logs.md) and read **Errors/Message** for the failed run.
-5. Open the [Retry Queue](/monitoring/retry-queue.md). Entries that are **pending** will be sent again automatically.
+5. For [Abandoned Carts](/data/abandoned-carts.md), fix the error and rerun the full export. For queued pushes, open the [Retry Queue](/monitoring/retry-queue.md). Entries that are **pending** will be sent again automatically.
 
 ## Automatic Data Sync does not run
 

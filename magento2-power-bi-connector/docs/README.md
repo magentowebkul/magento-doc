@@ -90,6 +90,7 @@ actions:
         <a :href="$withBase('/data/query-builder.html')">Query Builder</a>
         <a :href="$withBase('/data/load-profiles.html')">Load Profiles</a>
         <a :href="$withBase('/data/automatic-sync.html')">Automatic Data Sync</a>
+        <a :href="$withBase('/data/abandoned-carts.html')">Abandoned Carts</a>
       </nav>
     </div>
     <div class="home-guide-card">

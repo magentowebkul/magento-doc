@@ -25,10 +25,12 @@ A name that helps you find the query later, for example `High Value Orders`.
 Choose `Enable` to use the query, or `Disable` to keep it without using it.
 
 ### Entity
-The kind of store data to send: **Orders**, **Products**, **Customers**, **Categories**, **Invoices**, **Credit Memos**, **Reviews**, **Order Items**, **Coupons**, **Sales Order Taxes**, **Shipping**, **Payment Gateways** or **Inventory**.
+The kind of store data to send: **Orders**, **Products**, **Customers**, **Categories**, **Invoices**, **Credit Memos**, **Reviews**, **Order Items**, **Coupons**, **Sales Order Taxes**, **Shipping**, **Payment Gateways**, **Inventory** or [Abandoned Carts](/data/abandoned-carts.md).
 
 ### Quick Filters
-One-click filters for common needs: **Completed**, **Processing**, **Cancelled**, **Refunded**, **Last 7 Days**, **Last 30 Days**, **This Month** and **This Year**.
+For **Abandoned Carts**, filter by inactivity over 24 hours or 7 days, a total over 5000, or carts with or without a coupon. Date filters use the last cart update.
+
+For orders, quick filters include **Completed**, **Processing**, **Cancelled**, **Refunded**, **Last 7 Days**, **Last 30 Days**, **This Month** and **This Year**.
 
 ### Advanced Filters
 Click **+ Add Condition** to add your own filter. Choose a column, a condition and a value. The conditions are:
