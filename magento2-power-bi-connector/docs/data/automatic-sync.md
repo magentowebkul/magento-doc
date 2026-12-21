@@ -70,7 +70,9 @@ A success message appears and the configuration is listed in the grid.
 
 #### 7. Select Entities
 * **Type**: Multi-select (required)
-* **Description**: The store data to send. Choose one or more of **Orders**, **Invoices**, **Customers**, **Products**, **Categories**, **Coupons**, **Refunds**, **Reviews**, **Tax Rates**, **Order Line Items**, **Shipping**, **Payment Gateways** and **Inventory**.
+* **Description**: The store data to send. Choose one or more of **Orders**, **Invoices**, **Customers**, **Products**, **Categories**, **Coupons**, **Refunds**, **Reviews**, **Tax Rates**, **Order Line Items**, **Shipping**, **Payment Gateways**, **Inventory** and [Abandoned Carts](/data/abandoned-carts.md).
+
+For **Abandoned Carts**, select **Full Sync (Overwrite)**. Each run replaces the rows in every published cart table and enabled published cart profile. Use a separate schedule for entities that need Live Sync or Incremental Sync.
 
 #### 8. Batch Size
 * **Type**: Number

@@ -12,7 +12,7 @@ The extension also has its own **Analytics Dashboard** in Magento, **Smart Alert
 
 - **Secure connection:** Connect your store to Microsoft Power BI with Microsoft sign-in (OAuth 2.0). The connection stays active because the extension renews it in the background.
 - **Analytics Dashboard:** See revenue, orders, average order value, new customers, sales trends, top products and store health in Magento.
-- **Send many kinds of store data:** Orders, invoices, order items, products, categories, customers, coupons, refunds, reviews, tax, shipping, payment methods and inventory.
+- **Send many kinds of store data:** Orders, invoices, order items, products, categories, customers, coupons, refunds, reviews, tax, shipping, payment methods, inventory and [Abandoned Carts](/data/abandoned-carts.md).
 - **Visual Query Builder:** Pick columns, add filters, choose a date range and preview your data before you send it.
 - **Load Profiles:** Save a data rule once and reuse it. Each profile says which data to send and where it goes in Power BI.
 - **Automatic Data Sync:** Send data every hour, day or week. Choose **Full Sync**, **Incremental Sync** or **Live Sync**.

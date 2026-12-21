@@ -1,6 +1,8 @@
 # Retry Queue
 
-When a data push fails, for example because Power BI timed out or was too busy, the data is not lost. It goes to the **Retry Queue** and is sent again automatically.
+The **Retry Queue** resends failed batches automatically when Power BI is busy or times out.
+
+[Abandoned Carts](/data/abandoned-carts.md) bypasses this queue. Correct the error and rerun the full export to send the current list of carts.
 
 Go to **Power Bi > Retry Queue**. The page is titled **Power BI Sync Retry Queue**.
 

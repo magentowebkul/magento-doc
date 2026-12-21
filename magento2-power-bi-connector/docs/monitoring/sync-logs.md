@@ -30,7 +30,7 @@ Go to **Power Bi > Sync Logs**. The page is titled **Data Load Execution Logs**.
 3. Check the profile's workspace, dataset and table. See [Load Profiles](/data/load-profiles.md).
 4. Run the profile again with **Run Now**.
 
-Pushes that fail because Power BI is busy are retried automatically from the [Retry Queue](/monitoring/retry-queue.md).
+[Abandoned Carts](/data/abandoned-carts.md) exports bypass the retry queue. Correct any error and run Full Sync again. Other queued pushes that fail because Power BI is busy are retried automatically from the [Retry Queue](/monitoring/retry-queue.md).
 
 ::: tip
 To keep the list short, log entries older than 7 days are removed automatically.

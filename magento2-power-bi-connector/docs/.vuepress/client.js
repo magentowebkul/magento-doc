@@ -1,6 +1,7 @@
 import { defineClientConfig } from "vuepress/client";
 import ExplainCode from "./components/ExplainCode.vue";
 import Mermaid from "./components/Mermaid.vue";
+import CartTimer from "./components/CartTimer.vue";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 
@@ -155,6 +156,7 @@ export default defineClientConfig({
     enhance({ app }) {
         app.component("ExplainCode", ExplainCode);
         app.component("Mermaid", Mermaid);
+        app.component("CartTimer", CartTimer);
         if (typeof window === "undefined") {
             return;
         }

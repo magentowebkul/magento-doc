@@ -61,6 +61,8 @@ Profiles are usually created by the Query Builder when you click **Save Profile*
   * **Full Sync** sends all matching records every time.
   * **Incremental Sync** sends only records created or changed since the profile last ran. It is faster for large stores.
 
+For [Abandoned Carts](/data/abandoned-carts.md), enter a dedicated **Target Table Name** and select **Full Sync**. A successful refresh with no qualifying carts clears the destination table.
+
 Click **Save Profile** to save, or **Save and Continue Edit** to save and stay on the page. When the profile has a dataset, saving publishes the dataset to Power BI and shows **You saved the load profile and published the dataset.**
 
 ---

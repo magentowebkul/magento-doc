@@ -74,6 +74,7 @@ export default defineUserConfig({
             { text: "Query Builder", link: "/data/query-builder" },
             { text: "Load Profiles", link: "/data/load-profiles" },
             { text: "Automatic Data Sync", link: "/data/automatic-sync" },
+            { text: "Abandoned Carts", link: "/data/abandoned-carts" },
           ],
         },
         {

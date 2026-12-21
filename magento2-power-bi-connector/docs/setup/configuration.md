@@ -52,6 +52,20 @@ You can also open it from **Power Bi > Configuration Settings** in the Admin sid
 
 ---
 
+## Abandoned Cart Settings
+
+Select **Default Config** to set the inactivity period across all websites.
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Enable Abandoned Cart Reporting | Yes | Allow admins to preview and export eligible carts. |
+| Cart Inactivity Duration | 1 | Enter a positive whole number. Each saved cart update restarts the timer for the whole cart. |
+| Time Unit | Hours | Choose Minutes, Hours or Days. |
+
+Click **Save Config**. Follow the [Abandoned Carts guide](/data/abandoned-carts.md) to publish a table and schedule a refresh.
+
+---
+
 ## Connect Your Store to Power BI
 
 1. Set **Enable** to `Yes`.
