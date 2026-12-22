@@ -15,7 +15,12 @@ If Magento lists it as disabled, enable it and run setup through your deployment
 1. Go to **Stores > Settings > Configuration > Webkul > Video Player**.
 2. Select the scope you want to change. Under **Video Player Configuration**, set **Enable Video Player** to **Yes**.
 3. Click **Save Config**. Refresh the affected cache types under **System > Tools > Cache Management** if Magento marks them invalid.
-4. Open a product with an assigned video in the selected store view. Select the video thumbnail and start playback.
+## Confirm playback in the storefront
+
+1. Open a product with an assigned video in the store view you configured.
+2. Select the video thumbnail and press **Play**. Confirm that the picture moves and the playback time advances.
+
+If the video thumbnail is missing, follow the [checks for a missing product video](./help/troubleshooting.md).
 
 For the default scope, you can enable it from the command line.
 
