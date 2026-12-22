@@ -5,12 +5,88 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: Build every guide from source
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: magento-doc-production
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  plan:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    outputs:
+      guides: ${{ steps.plan.outputs.guides }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: |
+          guides="$(node scripts/build-pages.mjs plan)"
+          echo "guides=$guides" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Prepare ${{ matrix.guide.slug }}
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 8
+      matrix:
+        guide: ${{ fromJSON(needs.plan.outputs.guides) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Identify guide source tree
+        if: "!inputs.full_rebuild"
+        id: source
+        env:
+          GUIDE_DIR: ${{ matrix.guide.dir }}
+        run: |
+          tree="$(git rev-parse "HEAD:$GUIDE_DIR")"
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+      - name: Restore guide output
+        if: "!inputs.full_rebuild"
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ matrix.guide.dir }}/docs/.vuepress/dist
+          key: guide-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ matrix.guide.slug }}-${{ steps.source.outputs.tree }}-${{ hashFiles('scripts/build-pages.mjs', 'package.json', 'package-lock.json', '.node-version', '.npmrc', '.github/workflows/cloudflare-pages.yml') }}
+      - name: Build guide on cache miss
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          GUIDE: ${{ matrix.guide.slug }}
+        run: node scripts/build-pages.mjs guide "$GUIDE"
+      - name: Save guide output
+        if: "!inputs.full_rebuild && steps.cache.outputs.cache-hit != 'true'"
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ matrix.guide.dir }}/docs/.vuepress/dist
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Upload guide for site assembly
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-${{ matrix.guide.slug }}
+          path: ${{ matrix.guide.dir }}/docs/.vuepress/dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 3
+          overwrite: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,8 +96,16 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build
-        run: npm run build
+      - name: Download guide outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: guide-*
+          path: ${{ runner.temp }}/guides
+
+      - name: Assemble and validate the complete site
+        env:
+          GUIDE_ARTIFACTS: ${{ runner.temp }}/guides
+        run: node scripts/build-pages.mjs assemble "$GUIDE_ARTIFACTS"
 
       - name: Deploy to Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name magento-doc --branch main --commit-dirty=true

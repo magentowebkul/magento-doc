@@ -1,0 +1,68 @@
+name: Magento Docs CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Select changed guides
+    runs-on: ubuntu-latest
+    outputs:
+      guides: ${{ steps.plan.outputs.guides }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          guides="$(node scripts/build-pages.mjs plan "$BASE_SHA")"
+          echo "guides=$guides" >> "$GITHUB_OUTPUT"
+      - name: Test guide selection and assembly
+        run: node --test scripts/build-pages.test.mjs
+
+  build:
+    name: Build ${{ matrix.guide.slug }}
+    needs: plan
+    if: needs.plan.outputs.guides != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        guide: ${{ fromJSON(needs.plan.outputs.guides) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build guide
+        env:
+          GUIDE: ${{ matrix.guide.slug }}
+        run: node scripts/build-pages.mjs guide "$GUIDE"
+
+  check:
+    name: Magento Docs check
+    if: always()
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check plan and build results
+        env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          GUIDES: ${{ needs.plan.outputs.guides }}
+        run: |
+          test "$PLAN_RESULT" = success
+          if [ "$GUIDES" = '[]' ]; then
+            test "$BUILD_RESULT" = skipped
+          else
+            test "$BUILD_RESULT" = success
+          fi
