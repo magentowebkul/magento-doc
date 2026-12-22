@@ -1,83 +1,27 @@
-# Activation & Configuration
+# Activation
 
-After successfully installing the module files and compiling the codebase, you must activate the license and enable the extension in the Magento Admin panel or via the command line.
+## Check installation and register the license
 
----
+Confirm Magento has registered the module.
 
-## 1. Verify Module Registration Status
-
-Before configuring settings in the Admin panel, confirm that Magento has recognized and registered the module:
-
-```bash:no-line-numbers
+```bash
 php bin/magento module:status Webkul_VideoPlayer
 ```
-<ExplainCode explanation="Checks whether Webkul_VideoPlayer is recognized by Magento and displays whether it is currently in the list of Enabled or Disabled modules." />
 
-If the module is listed under **Disabled Modules**, execute:
+If Magento lists it as disabled, enable it and run setup through your deployment process. Use the Webkul Base license registration screen in Admin to register Video Player with your purchase details.
 
-```bash:no-line-numbers
-php bin/magento module:enable Webkul_VideoPlayer
-php bin/magento setup:upgrade
+## Enable the storefront player
+
+1. Go to **Stores > Settings > Configuration > Webkul > Video Player**.
+2. Select the scope you want to change. Under **Video Player Configuration**, set **Enable Video Player** to **Yes**.
+3. Click **Save Config**. Refresh the affected cache types under **System > Tools > Cache Management** if Magento marks them invalid.
+4. Open a product with an assigned video in the selected store view. Select the video thumbnail and start playback.
+
+For the default scope, you can enable it from the command line.
+
+```bash
+php bin/magento config:set videoplayer/general_settings/active 1
+php bin/magento cache:clean config full_page
 ```
-<ExplainCode explanation="Enables Webkul_VideoPlayer in app/etc/config.php and executes schema upgrade routines to register module dependencies." />
 
----
-
-## 2. Module License Registration
-
-The Video Player module is licensed via **Webkul Base**:
-
-1. Log in to your **Magento Admin Panel**.
-2. Navigate to **Webkul > Module License** (or **Stores > Configuration > Webkul > Module License**).
-3. Locate **Video Player** (or **Product Video**) in the license list.
-4. Enter your Webkul purchase order ID and license key.
-5. Click **Save Config**.
-
-![Module License](/images/module_license.webp)
-
----
-
-## 3. Enable Video Player Extension
-
-1. Navigate to **Stores > Configuration > Webkul > Video Player**.
-2. Set **Module Enable** to `Yes`.
-3. Set your preferred options under **Video Player Appearance** and **Player Options**.
-4. Click **Save Config** in the upper-right corner.
-
-![Module Configuration](/images/module_config.webp)
-
-You can also enable the extension directly via the Magento CLI:
-
-```bash:no-line-numbers
-php bin/magento config:set webkul_videoplayer/general/enable 1
-```
-<ExplainCode explanation="Writes directly to the core_config_data database table to activate the Video Player extension across default store scope." />
-
-Verify that the configuration is active:
-
-```bash:no-line-numbers
-php bin/magento config:show webkul_videoplayer/general/enable
-```
-<ExplainCode explanation="Queries Magento core configuration database to confirm that the extension is enabled (returns 1)." />
-
----
-
-## 4. Cache Clearing
-
-After saving configuration changes or setting options via CLI, flush all cache storage:
-
-```bash:no-line-numbers
-php bin/magento cache:clean
-php bin/magento cache:flush
-```
-<ExplainCode explanation="Cleans configuration cache tags and flushes all Magento application cache storage so changes take effect storefront-wide." />
-
-You can also flush the cache in the Admin panel under **System > Tools > Cache Management**:
-
-![Flush Cache](/images/flush-cache.webp)
-
----
-
-::: tip Activation Note
-Once **Module Enable** is set to `Yes` and the cache is flushed, the custom video player, video media gallery tabs, and controls will immediately activate on all product view pages across your storefront.
-:::
+Continue to [Module Configuration](./admin/configuration.md) for playback, layout, captions and reporting settings.

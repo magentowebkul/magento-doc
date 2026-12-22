@@ -1,4 +1,5 @@
-import { defineClientConfig } from "vuepress/client";
+import { onMounted } from "vue";
+import { defineClientConfig, withBase } from "vuepress/client";
 import ExplainCode from "./components/ExplainCode.vue";
 import Mermaid from "./components/Mermaid.vue";
 import html2canvas from "html2canvas";
@@ -155,152 +156,155 @@ export default defineClientConfig({
     enhance({ app }) {
         app.component("ExplainCode", ExplainCode);
         app.component("Mermaid", Mermaid);
-        if (typeof window === "undefined") {
+    },
+    setup() {
+        onMounted(initializeGuide);
+    },
+});
+
+function initializeGuide() {
+    let lightbox;
+    let zoomer;
+
+    const wideQuery = window.matchMedia("(min-width: 1024px)");
+    const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (hoverCapable) {
+        zoomer = createZoomer();
+
+        const shouldSuppress = () =>
+            !wideQuery.matches ||
+            document.getElementById(LIGHTBOX_ID)?.hidden === false ||
+            !!document.querySelector(".medium-zoom-image--opened");
+
+        const handleWidthChange = () => {
+            if (!wideQuery.matches && zoomer) zoomer.hide();
+        };
+        if (wideQuery.addEventListener) {
+            wideQuery.addEventListener("change", handleWidthChange);
+        } else if (wideQuery.addListener) {
+            wideQuery.addListener(handleWidthChange);
+        }
+
+        let lastClientX = -1;
+        let lastClientY = -1;
+        let hasPointer = false;
+
+        const pickImageAt = (x, y) => {
+            const stack = document.elementsFromPoint?.(x, y) || [];
+            for (const el of stack) {
+                if (el.classList?.contains("doc-zoomer__lens")) continue;
+                if (el.classList?.contains("doc-zoomer__pane")) continue;
+                if (el.closest?.(".doc-zoomer")) continue;
+                if (el instanceof HTMLImageElement && isZoomable(el)) return el;
+            }
+            return null;
+        };
+
+        const syncFromLastPointer = () => {
+            if (!hasPointer || lastClientX < 0) return;
+            if (shouldSuppress()) { zoomer.hide(); return; }
+            const img = pickImageAt(lastClientX, lastClientY);
+            if (!img) { zoomer.hide(); return; }
+            if (zoomer.getActive() !== img) zoomer.show(img);
+            zoomer.move(
+                { clientX: lastClientX, clientY: lastClientY },
+                img
+            );
+        };
+
+        document.addEventListener("pointermove", (event) => {
+            if (event.pointerType && event.pointerType !== "mouse") return;
+            hasPointer = true;
+            lastClientX = event.clientX;
+            lastClientY = event.clientY;
+
+            if (shouldSuppress()) { zoomer.hide(); return; }
+
+            const img = pickImageAt(event.clientX, event.clientY);
+            if (!img) {
+                if (zoomer.getActive()) zoomer.hide();
+                return;
+            }
+            if (zoomer.getActive() !== img) zoomer.show(img);
+            zoomer.move(event, img);
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", () => {
+            hasPointer = false;
+            zoomer.hide();
+        });
+
+        document.addEventListener("mouseleave", () => {
+            hasPointer = false;
+            zoomer.hide();
+        });
+
+        let scrollRaf = 0;
+        const onScrollOrResize = () => {
+            if (scrollRaf) return;
+            scrollRaf = requestAnimationFrame(() => {
+                scrollRaf = 0;
+                syncFromLastPointer();
+            });
+        };
+        window.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize);
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") zoomer.hide();
+        });
+    }
+
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest(".doc-image-link");
+
+        if (!link) {
             return;
         }
 
-        let lightbox;
-        let zoomer;
+        event.preventDefault();
 
-        const wideQuery = window.matchMedia("(min-width: 1024px)");
-        const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (zoomer) zoomer.hide();
 
-        if (hoverCapable) {
-            zoomer = createZoomer();
-
-            const shouldSuppress = () =>
-                !wideQuery.matches ||
-                document.getElementById(LIGHTBOX_ID)?.hidden === false ||
-                !!document.querySelector(".medium-zoom-image--opened");
-
-            const handleWidthChange = () => {
-                if (!wideQuery.matches && zoomer) zoomer.hide();
-            };
-            if (wideQuery.addEventListener) {
-                wideQuery.addEventListener("change", handleWidthChange);
-            } else if (wideQuery.addListener) {
-                wideQuery.addListener(handleWidthChange);
-            }
-
-            let lastClientX = -1;
-            let lastClientY = -1;
-            let hasPointer = false;
-
-            const pickImageAt = (x, y) => {
-                const stack = document.elementsFromPoint?.(x, y) || [];
-                for (const el of stack) {
-                    if (el.classList?.contains("doc-zoomer__lens")) continue;
-                    if (el.classList?.contains("doc-zoomer__pane")) continue;
-                    if (el.closest?.(".doc-zoomer")) continue;
-                    if (el instanceof HTMLImageElement && isZoomable(el)) return el;
-                }
-                return null;
-            };
-
-            const syncFromLastPointer = () => {
-                if (!hasPointer || lastClientX < 0) return;
-                if (shouldSuppress()) { zoomer.hide(); return; }
-                const img = pickImageAt(lastClientX, lastClientY);
-                if (!img) { zoomer.hide(); return; }
-                if (zoomer.getActive() !== img) zoomer.show(img);
-                zoomer.move(
-                    { clientX: lastClientX, clientY: lastClientY },
-                    img
-                );
-            };
-
-            document.addEventListener("pointermove", (event) => {
-                if (event.pointerType && event.pointerType !== "mouse") return;
-                hasPointer = true;
-                lastClientX = event.clientX;
-                lastClientY = event.clientY;
-
-                if (shouldSuppress()) { zoomer.hide(); return; }
-
-                const img = pickImageAt(event.clientX, event.clientY);
-                if (!img) {
-                    if (zoomer.getActive()) zoomer.hide();
-                    return;
-                }
-                if (zoomer.getActive() !== img) zoomer.show(img);
-                zoomer.move(event, img);
-            }, { passive: true });
-
-            document.addEventListener("pointerleave", () => {
-                hasPointer = false;
-                zoomer.hide();
-            });
-
-            document.addEventListener("mouseleave", () => {
-                hasPointer = false;
-                zoomer.hide();
-            });
-
-            let scrollRaf = 0;
-            const onScrollOrResize = () => {
-                if (scrollRaf) return;
-                scrollRaf = requestAnimationFrame(() => {
-                    scrollRaf = 0;
-                    syncFromLastPointer();
-                });
-            };
-            window.addEventListener("scroll", onScrollOrResize, { passive: true });
-            window.addEventListener("resize", onScrollOrResize);
-
-            document.addEventListener("keydown", (event) => {
-                if (event.key === "Escape") zoomer.hide();
-            });
+        if (!lightbox) {
+            lightbox = createLightbox();
         }
 
-        document.addEventListener("click", (event) => {
-            const link = event.target.closest(".doc-image-link");
+        const image = link.querySelector("img");
+        const source =
+            image?.currentSrc ||
+            image?.src ||
+            new URL(link.getAttribute("href"), window.location.href).href;
 
-            if (!link) {
-                return;
-            }
+        lightbox.open(source, image?.getAttribute("alt"));
+    });
 
-            event.preventDefault();
+    initToast();
+    initSkipLink();
+    initBackToTop();
+    initShortcutOverlay();
+    initShortcutTrigger();
+    initExportPanel();
+    initShareFab();
+    initRailDrawer();
+    moveSearchIntoSidebar();
+    observeSearchResults();
+    syncSidebarA11y();
+    syncSidebarDrilldown();
+    mountPerPageFeatures();
 
-            if (zoomer) zoomer.hide();
-
-            if (!lightbox) {
-                lightbox = createLightbox();
-            }
-
-            const image = link.querySelector("img");
-            const source =
-                image?.currentSrc ||
-                image?.src ||
-                new URL(link.getAttribute("href"), window.location.href).href;
-
-            lightbox.open(source, image?.getAttribute("alt"));
+    if (typeof window !== "undefined") {
+        const observer = new MutationObserver((mutations) => {
+            scheduleEnhancementSync(mutations);
         });
+        observer.observe(document.body, { childList: true, subtree: true });
 
-        initToast();
-        initSkipLink();
-        initBackToTop();
-        initShortcutOverlay();
-        initShortcutTrigger();
-        initExportPanel();
-        initShareFab();
-        initRailDrawer();
-        moveSearchIntoSidebar();
-        syncSidebarA11y();
-        syncSidebarDrilldown();
-        mountPerPageFeatures();
-
-        if (typeof window !== "undefined") {
-            const observer = new MutationObserver((mutations) => {
-                scheduleEnhancementSync(mutations);
-            });
-            observer.observe(document.body, { childList: true, subtree: true });
-
-            window.addEventListener("popstate", () => {
-                requestAnimationFrame(syncSidebarDrilldown);
-            });
-        }
-    },
-});
+        window.addEventListener("popstate", () => {
+            requestAnimationFrame(syncSidebarDrilldown);
+        });
+    }
+}
 
 let enhancementSyncRaf = 0;
 const isSidebarNode = (node) =>
@@ -740,7 +744,27 @@ const moveSearchIntoSidebar = () => {
         input.setAttribute("placeholder", "Search Docs");
     }
     if (search.parentElement === sidebar) return;
+    search.dataset.shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
     sidebar.insertBefore(search, sidebar.firstChild);
+};
+
+const observeSearchResults = () => {
+    const search = document.querySelector(".search-box");
+    if (!search) return;
+
+    const base = withBase("/");
+    const updateLinks = () => {
+        for (const link of search.querySelectorAll(".suggestions a[href]")) {
+            const href = link.getAttribute("href");
+            if (href.startsWith("/") && !href.startsWith(base)) {
+                link.setAttribute("href", withBase(href));
+            }
+        }
+    };
+
+    const observer = new MutationObserver(updateLinks);
+    observer.observe(search, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+    updateLinks();
 };
 
 const syncSidebarA11y = () => {
@@ -1779,7 +1803,7 @@ const exportAsPdf = async () => {
       <div class="meta">
         <div><strong>Source:</strong> ${escapeHtml(window.location.href)}</div>
         <div><strong>Exported:</strong> ${escapeHtml(stamp)}</div>
-        <div><strong>Publisher:</strong> Adornment Jewelry Theme · User Guide</div>
+        <div><strong>Publisher:</strong> Magento 2 Video Player · User Guide</div>
       </div>
     `;
     root.appendChild(cover);
@@ -1972,14 +1996,14 @@ const exportAsDocx = async () => {
         <div class="meta">
           <div><strong>Source:</strong> ${escapeHtml(window.location.href)}</div>
           <div><strong>Exported:</strong> ${escapeHtml(stamp)}</div>
-          <div><strong>Publisher:</strong> Adornment Jewelry Theme · User Guide</div>
+          <div><strong>Publisher:</strong> Magento 2 Video Player · User Guide</div>
         </div>
       </section>
     `;
 
     const footer = `
       <footer class="doc-export-footer">
-        <p>Document exported from Adornment Jewelry Theme documentation. URL: ${escapeHtml(window.location.href)} · Generated: ${escapeHtml(stamp)}</p>
+        <p>Document exported from Magento 2 Video Player documentation. URL: ${escapeHtml(window.location.href)} · Generated: ${escapeHtml(stamp)}</p>
       </footer>
     `;
 

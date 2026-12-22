@@ -1,89 +1,37 @@
 # Requirements
 
-Before installing the **Product Video for Magento 2 (Webkul_VideoPlayer)** extension, please ensure your server and store environment meet the system requirements outlined below.
+Use this checklist before installing **Magento 2 Video Player 5.1.0**. Check your Magento release, extension package, and Admin access first. Then prepare the services needed for the features you plan to use.
 
----
+## Before you install
 
-## Store Environment Requirements
+1. **Check your Magento and PHP versions.** Match your store's exact release and deployment type to the [Adobe Commerce system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements). Use the extension package's `composer.json` to check the accepted Magento component versions before deployment.
+2. **Confirm the module dependencies.** Video Player requires Magento Backend, Catalog Product Video, Checkout, Cookie, and Widget, plus **Webkul Base** (`webkul/module-base`). Install and enable Webkul Base before running Magento setup.
+3. **Have the package and license details ready.** Confirm you can access the ZIP or your Composer repository, and have the Webkul purchase and license details available for activation.
+4. **Check Admin access.** Under **System > Permissions > User Roles**, confirm that the people setting up the extension can access the configuration section and the workflows they need. Library uploads, captions, bulk imports, moderation, and reports have separate permissions. Widget management also requires Magento's widget permission.
+5. **Prepare a staging store.** Use a product and a store view where you can check the extension before rollout. For an existing store, back up the database, code, and video media before upgrading.
 
-* **Magento Setup:** A working installation of Magento 2 / Adobe Commerce / Adobe Commerce Cloud (supports versions **2.0.x through 2.4.x**, including 2.4.7, 2.4.8, and 2.4.9).
-* **PHP Compatibility:** A PHP version that matches your active Magento 2 installation (supports PHP 7.x up to PHP 8.4 / 8.5).
+## Plan for the features you will use
 
-To verify your active PHP version and CLI limits:
+### Upload videos, captions, or ZIP archives
 
-```bash:no-line-numbers
-php -v
-```
-<ExplainCode explanation="Displays your current PHP version and build details to verify compatibility with Magento 2." />
+Confirm that PHP, the web server, and any upload proxy accept your expected file sizes. Check both the per-file limit and the total request limit for a bulk upload. In Admin, open **Video Player > Menu > Video Library > Add video** to see the file limit for library uploads, or **Video Player > Menu > Mass Upload Product Videos** to download the sample CSV.
 
-```bash:no-line-numbers
-php -i | grep -E "upload_max_filesize|post_max_size|memory_limit"
-```
-<ExplainCode explanation="Queries PHP configuration directives to confirm your active limits for upload file size, POST size, and memory allocation." />
+### Play media from a CDN or another host
 
----
+Use a public HTTPS URL for a direct-file video. Check that the host allows byte-range requests so shoppers can seek. Serve WebVTT caption files as `text/vtt` and, if hosted separately, permit requests from your storefront origin. Test playback and captions from the storefront domain.
 
-## PHP & Web Server Upload Limits
+### Prepare renditions or publish customer videos
 
-Video files are substantially larger than standard catalog images. You must ensure that `php.ini` and web server settings allow uploading large video files without timing out or failing.
+Install FFmpeg where Magento's PHP process can run it. Confirm that Magento cron is running before enabling background rendition preparation or relying on queued assignments. The switches are under **Stores > Settings > Configuration > Webkul > Video Player**, in **Search and Performance** and **Gallery and Playback**. Review submissions under **Video Player > Menu > Customer Videos**.
 
-In your server's `php.ini` file, configure the following directives:
+### Retrieve YouTube video metadata
 
-```ini:no-line-numbers
-upload_max_filesize = 500M
-post_max_size = 500M
-memory_limit = 2G
-max_execution_time = 300
-```
-<ExplainCode explanation="Configures PHP directives to allow uploading video files up to 500MB, extends script execution limits to 300 seconds, and allocates 2GB of memory." />
+Have a Google Cloud API key with YouTube Data API v3 enabled. Enter it under **Stores > Settings > Configuration > Catalog > Catalog > Product Video > YouTube API Key**. See [YouTube API key configuration](./admin/configuration.md#youtube-api-key).
 
-If using **Nginx**, adjust the client body size directive in your server configuration block:
+### Use a Hyvä storefront
 
-```nginx:no-line-numbers
-client_max_body_size 500M;
-```
-<ExplainCode explanation="Configures Nginx to accept client request bodies up to 500MB, preventing HTTP 413 (Payload Too Large) errors during video uploads." />
+Confirm that your package includes the integration for your theme version. Use the [Hyvä verification steps](./hyva/hyva-theme.md) to check product galleries, variants, and the placements you plan to use.
 
----
+## Continue to installation
 
-## Video Streaming & Partial Content (HTTP 206)
-
-For smooth video playback and responsive timeline scrubbing across all supported video formats (**MP4**, **WebM**, **MOV**, **WMV**, **FLV**, **MKV**, **3GP**), your web server (Apache or Nginx) must support Byte-Range requests:
-
-```nginx:no-line-numbers
-location ~* \.(mp4|webm|mov|wmv|flv|mkv|3gp)$ {
-    add_header Accept-Ranges bytes;
-}
-```
-<ExplainCode explanation="Instructs the web server to send the Accept-Ranges: bytes header for all supported video extensions (MP4, WebM, MOV, WMV, FLV, MKV, 3GP), enabling browsers to seek to arbitrary timestamps without buffering the entire file." />
-
----
-
-## Google Cloud Console Requirements (Optional)
-
-If you plan to utilize **YouTube Video URLs** or upload videos linked to YouTube:
-
-* **YouTube Data API v3:** An active Google Cloud Console project with the YouTube Data API enabled.
-* **API Key:** A valid Google API Key configured under **Stores > Configuration > Catalog > Product Video > YouTube API Key**.
-
----
-
-## Hyvä Theme Requirements (Optional)
-
-If your storefront is built using **Hyvä Themes**, ensure you have:
-
-* **Hyvä Theme Framework:** An active Hyvä default or custom child theme.
-* **Hyvä Compat Module Fallback:** `Hyva_CompatModuleFallback` enabled if using the official Hyvä compatibility layer.
-
-Verify the Hyvä fallback module status via CLI:
-
-```bash:no-line-numbers
-php bin/magento module:status Hyva_CompatModuleFallback
-```
-<ExplainCode explanation="Checks whether the Hyvä compatibility fallback module is registered and enabled in your Magento installation." />
-
----
-
-::: tip Backup Recommendation
-Always perform a complete database and filesystem backup before installing or upgrading any extension on a production store. We recommend deploying and testing extensions in a staging environment first.
-:::
+[Install the extension](./installation.md), then [register the license and enable Video Player](./activation.md) for the intended store view. On staging, play a video from a product gallery and try any optional workflow you enabled before rolling out.
