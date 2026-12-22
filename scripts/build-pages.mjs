@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +17,7 @@ const hashSalt = crypto
   .digest("hex")
   .slice(0, 12);
 
-const products = [
+export const products = [
   {
     slug: "hyva-jewelry-theme",
     dir: "hyva-jewelry-theme",
@@ -553,14 +553,26 @@ const rewriteProductUrls = (dir, slug) => {
   walk(dir);
 };
 
-fs.rmSync(outDir, { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
+const productDist = (product) => path.join(root, product.dir, "docs", ".vuepress", "dist");
 
-for (const product of products) {
-  const productDir = path.join(root, product.dir);
-  const productDist = path.join(productDir, "docs", ".vuepress", "dist");
-  const targetDir = path.join(outDir, product.slug);
+export const selectProducts = (changedPaths) => {
+  const shared = changedPaths.some((file) =>
+    file.startsWith("scripts/") || file.startsWith(".github/workflows/") ||
+    ["package.json", "package-lock.json", ".node-version", ".npmrc"].includes(file)
+  );
+  return shared ? products : products.filter(({ dir }) =>
+    changedPaths.some((file) => file.startsWith(`${dir}/`))
+  );
+};
 
+const requireEntryPage = (dir) => {
+  if (!fs.existsSync(path.join(dir, "index.html"))) {
+    throw new Error(`Missing guide entry page in ${dir}`);
+  }
+};
+
+const buildProduct = (product) => {
+  fs.rmSync(productDist(product), { recursive: true, force: true });
   run("npm", ["ci", "--prefix", product.dir]);
   run("npm", ["run", "build", "--prefix", product.dir], {
     env: {
@@ -569,49 +581,61 @@ for (const product of products) {
       VUEPRESS_HASH_SALT: hashSalt,
     },
   });
+  requireEntryPage(productDist(product));
+};
 
-  fs.cpSync(productDist, targetDir, { recursive: true });
-  rewriteProductUrls(targetDir, product.slug);
-  fs.rmSync(path.join(targetDir, "_headers"), { force: true });
-}
+export const assembleSite = (sourceFor, destination = outDir) => {
+  for (const product of products) {
+    requireEntryPage(sourceFor(product));
+  }
 
-const cards = products
-  .map(
-    (product) => `
-          <a class="card" role="listitem" href="/${product.slug}/">
-            <span class="eyebrow">User Guide</span>
-            <strong>${escapeHtml(product.title)}</strong>
-            <span class="card-desc">${escapeHtml(product.description)}</span>
-            <span class="card-cta">Read the guide &rarr;</span>
-          </a>`
-  )
-  .join("");
+  fs.rmSync(destination, { recursive: true, force: true });
+  fs.mkdirSync(destination, { recursive: true });
 
-const homepageDir = path.join(root, "homepage");
-const homepageStyleHash = crypto
-  .createHash("sha256")
-  .update(fs.readFileSync(path.join(homepageDir, "styles.css")))
-  .digest("hex")
-  .slice(0, 10);
-const homepage = fs
-  .readFileSync(path.join(homepageDir, "index.html"), "utf8")
-  .replace("<!-- PRODUCT_CARDS -->", cards.trim())
-  .replace('href="/styles.css"', `href="/styles.css?v=${homepageStyleHash}"`);
+  for (const product of products) {
+    const targetDir = path.join(destination, product.slug);
+    fs.cpSync(sourceFor(product), targetDir, { recursive: true });
+    rewriteProductUrls(targetDir, product.slug);
+    fs.rmSync(path.join(targetDir, "_headers"), { force: true });
+  }
 
-fs.writeFileSync(path.join(outDir, "index.html"), homepage);
-for (const file of fs.readdirSync(homepageDir)) {
-  if (file === "index.html") continue;
-  fs.cpSync(path.join(homepageDir, file), path.join(outDir, file), { recursive: true });
-}
+  const cards = products
+    .map(
+      (product) => `
+            <a class="card" role="listitem" href="/${product.slug}/">
+              <span class="eyebrow">User Guide</span>
+              <strong>${escapeHtml(product.title)}</strong>
+              <span class="card-desc">${escapeHtml(product.description)}</span>
+              <span class="card-cta">Read the guide &rarr;</span>
+            </a>`
+    )
+    .join("");
 
-fs.writeFileSync(
-  path.join(outDir, "404.html"),
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><body style="font-family:system-ui,sans-serif;margin:48px"><h1>Page not found</h1><p><a href="/">Go to Magento documentation</a></p></body></html>`
-);
+  const homepageDir = path.join(root, "homepage");
+  const homepageStyleHash = crypto
+    .createHash("sha256")
+    .update(fs.readFileSync(path.join(homepageDir, "styles.css")))
+    .digest("hex")
+    .slice(0, 10);
+  const homepage = fs
+    .readFileSync(path.join(homepageDir, "index.html"), "utf8")
+    .replace("<!-- PRODUCT_CARDS -->", cards.trim())
+    .replace('href="/styles.css"', `href="/styles.css?v=${homepageStyleHash}"`);
 
-const productHeaderRules = products
-  .map(
-    (product) => `
+  fs.writeFileSync(path.join(destination, "index.html"), homepage);
+  for (const file of fs.readdirSync(homepageDir)) {
+    if (file === "index.html") continue;
+    fs.cpSync(path.join(homepageDir, file), path.join(destination, file), { recursive: true });
+  }
+
+  fs.writeFileSync(
+    path.join(destination, "404.html"),
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><body style="font-family:system-ui,sans-serif;margin:48px"><h1>Page not found</h1><p><a href="/">Go to Magento documentation</a></p></body></html>`
+  );
+
+  const productHeaderRules = products
+    .map(
+      (product) => `
 /${product.slug}/assets/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
@@ -620,12 +644,12 @@ const productHeaderRules = products
   ! Cache-Control
   Cache-Control: no-cache
 `
-  )
-  .join("");
+    )
+    .join("");
 
-fs.writeFileSync(
-  path.join(outDir, "_headers"),
-  `/*
+  fs.writeFileSync(
+    path.join(destination, "_headers"),
+    `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Cache-Control: no-cache
@@ -642,4 +666,38 @@ fs.writeFileSync(
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 ${productHeaderRules}`
-);
+  );
+};
+
+const main = ([command, arg]) => {
+  switch (command) {
+    case "plan": {
+      const selected = arg ? selectProducts(execFileSync(
+        "git", ["diff", "--name-only", "-z", "--no-renames", arg, "HEAD", "--"],
+        { cwd: root, encoding: "utf8" }
+      ).split("\0").filter(Boolean)) : products;
+      console.log(JSON.stringify(selected.map(({ slug, dir }) => ({ slug, dir }))));
+      break;
+    }
+    case "guide": {
+      const product = products.find(({ slug }) => slug === arg);
+      if (!product) throw new Error(`Unknown guide ${arg}`);
+      buildProduct(product);
+      break;
+    }
+    case "assemble":
+      if (!arg) throw new Error("Provide the guide artifact directory");
+      assembleSite((product) => path.resolve(arg, `guide-${product.slug}`));
+      break;
+    case undefined:
+      products.forEach(buildProduct);
+      assembleSite(productDist);
+      break;
+    default:
+      throw new Error(`Unknown command ${command}`);
+  }
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2));
+}
