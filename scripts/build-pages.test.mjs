@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -13,6 +14,34 @@ test("selects only guides affected by the changed files", () => {
   );
   assert.deepEqual(selectProducts(["README.md"]), []);
   assert.equal(selectProducts(["scripts/build-pages.mjs"]).length, products.length);
+});
+
+test("discovers a new guide and selects only that guide for PR CI", (t) => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "magento-doc-plan-"));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+
+  const git = (...args) => execFileSync("git", args, { cwd: temp, encoding: "utf8" });
+  git("init", "--quiet");
+  git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "--allow-empty", "-m", "Base");
+  const base = git("rev-parse", "HEAD").trim();
+
+  const script = path.join(temp, "scripts", "build-pages.mjs");
+  fs.mkdirSync(path.dirname(script));
+  fs.copyFileSync(new URL("./build-pages.mjs", import.meta.url), script);
+  fs.mkdirSync(path.join(temp, "new-blog"));
+  fs.mkdirSync(path.join(temp, "unlisted-blog"));
+  fs.writeFileSync(path.join(temp, "new-blog", "guide.json"), JSON.stringify({
+    title: "New Blog",
+    description: "New blog instructions.",
+  }));
+  fs.writeFileSync(path.join(temp, "unlisted-blog", "README.md"), "Unlisted");
+  git("add", "new-blog", "unlisted-blog");
+  git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "-m", "Add blogs");
+
+  const plan = (...args) => JSON.parse(execFileSync(process.execPath, [script, "plan", ...args]));
+  const newGuide = { slug: "new-blog", dir: "new-blog" };
+  assert.deepEqual(plan(base), [newGuide]);
+  assert.deepEqual(plan(), [...products.map(({ slug, dir }) => ({ slug, dir })), newGuide]);
 });
 
 test("assembles all guides and rejects a missing entry before replacing the site", (t) => {

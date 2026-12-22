@@ -17,7 +17,7 @@ const hashSalt = crypto
   .digest("hex")
   .slice(0, 12);
 
-export const products = [
+const existingProducts = [
   {
     slug: "hyva-jewelry-theme",
     dir: "hyva-jewelry-theme",
@@ -463,6 +463,35 @@ export const products = [
     description: "User guide for configuring and using the Webkul Magento 2 OTP.",
   },
 ];
+
+const discoverProducts = () => {
+  const folders = fs.readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  const products = [];
+  for (const slug of folders) {
+    const manifest = path.join(root, slug, "guide.json");
+    if (!fs.existsSync(manifest)) continue;
+
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+        || existingProducts.some(({ slug: existingSlug, dir }) => slug === existingSlug || slug === dir)
+        || fs.existsSync(path.join(root, "homepage", slug))) {
+      throw new Error(`Invalid or reserved guide folder: ${slug}`);
+    }
+
+    const metadata = JSON.parse(fs.readFileSync(manifest, "utf8"));
+    const { title, description } = metadata ?? {};
+    if (typeof title !== "string" || !title.trim()
+        || typeof description !== "string" || !description.trim()) {
+      throw new Error(`${slug}/guide.json requires a title and description`);
+    }
+    products.push({ slug, dir: slug, title, description });
+  }
+  return products;
+};
+
+export const products = [...existingProducts, ...discoverProducts()];
 
 const run = (command, args, options = {}) => {
   const result = spawnSync(command, args, {
