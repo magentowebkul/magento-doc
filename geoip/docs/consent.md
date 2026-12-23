@@ -15,3 +15,7 @@ To test website separation, sign in with a role assigned only to one website and
 The first consented activity starts a visit. Further activity in the same website session updates last seen at most once every five minutes. After 30 minutes without activity, a new eligible activity starts a new visit. Counts are visits, so repeat visits by one shopper can contribute more than once.
 
 The storefront omits the consent panel on the cart, checkout and order-success pages. Verify the notice on a regular CMS, product or category page. When a website reaches its new-visit budget, capture can return HTTP 429 with a 60-second retry interval. Existing history rows remain available in Admin.
+
+## Schedule expired-visit cleanup
+
+Under **Visitor History**, set **Retention in Days** to 7, 30, 90 or any whole number from 1 to 365. Expiry uses the last-seen time. Set **Daily Cleanup Window** at website scope, for example `23:00-03:00` in the website’s configured time zone. The start is inclusive and the end is exclusive. Magento cron checks every five minutes and starts batches only within that window. Leave the field blank to keep the existing all-day schedule. Use a window of at least five minutes. If cron misses the window or expired rows remain, cleanup resumes in a later eligible run.

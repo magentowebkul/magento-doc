@@ -17,6 +17,12 @@ When there is no pending destination-store choice, the module can offer just **V
 
 Start with a product for which you know the base price. Compare the price and currency symbol before and after accepting the offer. Open another product in the same session, then repeat with a second shopper who keeps USD. Both sessions should continue displaying their own currency. If only the first product response is stale on the built-in 2.4.8-p5 cache, see [cache verification](./verification.md).
 
+## Canadian shopper using a USD-only payment method
+
+A Canadian shopper may see CAD prices when Canada is mapped to CAD. GeoIP checks the store’s allowed display currencies and exchange rate. It does not check the payment provider’s supported charge currencies or automatically convert a payment to USD.
+
+Test the selected payment method in its sandbox. If it supports charging USD for this cart, verify that checkout shows the final USD amount before the shopper places the order. Compare the order with the authorization, capture and refund records. If the method cannot process the cart currency, verify that checkout offers an eligible alternative or explains how to select a supported currency. An offline Check / Money Order test cannot establish what an online provider will charge.
+
 ## When the native currency selector disappears
 
 **Currency Change → Restrict** hides the native currency selector while GeoIP is enabled. **Store View Change → Restrict** similarly hides the native store selector. Check these two controls independently when testing a theme.
