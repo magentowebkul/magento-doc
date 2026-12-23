@@ -27,7 +27,7 @@ ESPRESSO-02,setup.jpg,https://cdn.example.com/setup.mp4,url,thumbnail,Machine se
 1. Select the CSV in **Upload CSV File**. Attach the poster archive in **Upload Images Zip**. If your CSV references uploaded video files, attach their archive in **Upload Videos Zip**.
 2. Click **Upload**. If staging fails, compare the CSV headings with the sample, check that each SKU exists, and check that each referenced filename matches its ZIP entry. Upload the corrected files before running the profile.
 3. Under **Run Profile**, choose the new entry in **Select Profile** and click **Run Profile**.
-4. Keep the page open until the progress status reads **Completed**. Check the number of videos imported and any skipped assignments or row errors. Reopen an affected product in Admin to check **Images and Videos**, then play the video on the storefront. If you see **Import interrupted. Retry the profile.**, use the recovery steps below.
+4. Keep the page open until the progress status reads **Completed**. **Completed** means the run finished. Check the number of videos imported and read any row errors before closing the page. If some rows failed, the profile stays available for recovery. Reopen an affected product in Admin to check **Images And Videos**, then play the video on the storefront. If you see **Import interrupted. Retry the profile.**, use the recovery steps below.
 
 ## Export or retry pending rows
 

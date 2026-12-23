@@ -1,6 +1,6 @@
 # Bulk Upload Recovery
 
-Use this workflow when a [mass upload](./mass-upload.md) has a staged profile with pending rows. You need **Mass Upload Product Videos** permission.
+Use this workflow when a [mass upload](./mass-upload.md) has a staged profile with pending rows. A run can show **Completed** and still have rows to fix. Look for **Incomplete profile retained for retry.** on the results screen. You need **Mass Upload Product Videos** permission.
 
 ## Export or retry pending rows
 
@@ -8,7 +8,7 @@ Use this workflow when a [mass upload](./mass-upload.md) has a staged profile wi
 - Use **Retry pending rows** to retry work from the existing staged profile when the underlying issue has been fixed.
 - If a correction requires replacing the CSV or archives, use the exported rows to prepare a corrected upload. Check that videos already assigned successfully are excluded from the new run.
 
-If a successful import is missing from the storefront, check the product's **Images and Videos**, the active store view, the video visibility and Magento's **Cache Management** screen.
+If a successful import is missing from the storefront, check the product's **Images And Videos**, the active store view, the video visibility and Magento's **Cache Management** screen.
 
 <figure class="guide-figure">
   <a :href="$withBase('/images/current-admin-mass-upload.webp')" target="_blank" rel="noopener">

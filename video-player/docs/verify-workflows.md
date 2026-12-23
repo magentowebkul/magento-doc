@@ -6,7 +6,7 @@ Use a test store view and disposable products. Follow each linked guide from the
 
 1. Choose a visible test product with a regular **Add to Cart** button. Prepare a playable MP4 with a clear scene change and at least 30 seconds of footage. Have a second short video, a poster image, and a WebVTT file ready for the optional checks.
 2. Follow [Catalog Product Video](./admin/product-video.md). Start with **Upload**, check **Video preview**, then click **Apply to gallery and save product**.
-3. Reopen the product in Admin. Under **Images and Videos**, check that the video is still listed. Open the product in the matching store view, select the video thumbnail, and play the video. Confirm that playback time advances. Select a product photo and check that the video stops and the photo is shown.
+3. Reopen the product in Admin. Under **Images And Videos**, check that the video is still listed. Open the product in the matching store view, select the video thumbnail, and play the video. Confirm that playback time advances. Select a product photo and check that the video stops and the photo is shown.
 4. On the storefront, repeat at desktop, tablet, and phone widths. Record whether you used viewport emulation or a physical device. Check the player's focus, available controls, and any dialogs at each width.
 
 ## Verify the features you enabled
