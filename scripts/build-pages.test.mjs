@@ -25,9 +25,11 @@ test("discovers a new guide and selects only that guide for PR CI", (t) => {
   git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "--allow-empty", "-m", "Base");
   const base = git("rev-parse", "HEAD").trim();
 
-  const script = path.join(temp, "scripts", "build-pages.mjs");
+  const script = path.join(fs.realpathSync(temp), "scripts", "build-pages.mjs");
   fs.mkdirSync(path.dirname(script));
   fs.copyFileSync(new URL("./build-pages.mjs", import.meta.url), script);
+  const plan = (...args) => JSON.parse(execFileSync(process.execPath, [script, "plan", ...args]));
+  const originalPlan = plan();
   fs.mkdirSync(path.join(temp, "new-blog"));
   fs.mkdirSync(path.join(temp, "unlisted-blog"));
   fs.writeFileSync(path.join(temp, "new-blog", "guide.json"), JSON.stringify({
@@ -38,10 +40,9 @@ test("discovers a new guide and selects only that guide for PR CI", (t) => {
   git("add", "new-blog", "unlisted-blog");
   git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "-m", "Add blogs");
 
-  const plan = (...args) => JSON.parse(execFileSync(process.execPath, [script, "plan", ...args]));
   const newGuide = { slug: "new-blog", dir: "new-blog" };
   assert.deepEqual(plan(base), [newGuide]);
-  assert.deepEqual(plan(), [...products.map(({ slug, dir }) => ({ slug, dir })), newGuide]);
+  assert.deepEqual(plan(), [...originalPlan, newGuide]);
 });
 
 test("assembles all guides and rejects a missing entry before replacing the site", (t) => {

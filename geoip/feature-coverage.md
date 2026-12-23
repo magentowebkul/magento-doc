@@ -1,0 +1,23 @@
+# Magento 2 IP Geolocation feature coverage
+
+See the [current page-by-page verification report](guide-verification.md) for the latest run, corrections and outstanding licensed workflows.
+
+This inventory connects the merchant guide to the working module. Source paths below are relative to Webkul/GeoIp. The QA column refers to existing module QA records, not a new Magento acceptance run. The docs repository uses its own guide build and link checks.
+
+| Workflow | Implementation checked | Merchant guide | Existing QA evidence |
+| --- | --- | --- | --- |
+| License, enable flag, menu and role visibility | Package manifest, etc/module.xml, etc/adminhtml/menu.xml and etc/acl.xml | [Requirements](docs/requirements.md), [installation](docs/installation.md), [configuration](docs/configuration.md) | Enabled/disabled settings and role scenarios exist; results vary by run and browser. |
+| Google and direct IPinfo, token, cached results and connection test | Plugin/DirectLookup.php, Model/Service/IpInfo.php, Model/Config/Backend/GoogleKey.php and Controller/Adminhtml/Provider | [Provider diagnostics](docs/provider-diagnostics.md) | Server-side Google referrer rejection observed. Successful production credentials were not verified. |
+| Store view CRUD, country fallback and city override | Controller/Adminhtml/StoreMapping, Helper/Data.php and StoreMapping form | [Mappings](docs/mappings.md), [city routing](docs/city-routing.md) | Rule CRUD and Austin versus Dallas tested. |
+| Currency CRUD, native switchers, manual versus combined switching | Controller/Adminhtml/StoreCurrency, Plugin/Store.php, Plugin/Currency.php and Plugin/Switcher.php | [Display currency](docs/currency.md) | Currency-only offer, missing rate and two-session cache variation exercised. |
+| Product, category and URL restrictions; exact IP block; global fallback | Controller/Adminhtml/Redirect, Controller/Adminhtml/Restrict and Controller/Index/AjaxRedirections.php | [Restrictions](docs/restrictions.md), [rule priority](docs/routing-order.md) | Post-fix product and category routing, URL rule and blocked visitor checks recorded. |
+| Modal, sticky bar, homepage-only, language and currency choices, remembered preference | Observer/SendResponse.php, Helper/Data.php and view/frontend/web/js/wkGeoipRedirection.js | [Prompts](docs/prompts.md), [shopper journey](docs/shopper-journey.md) | Homepage-only tested on three desktop engines. Earlier mobile modal test had a tap failure. |
+| Context-preserving switch, unavailable destination and cart warnings | Controller/Index/PromptAction.php, Model/ProductDestination.php and Model/CategoryDestination.php | [Switch destinations](docs/shopper-journey.md) | Cross-website cancel/confirm and destination fallback exercised. |
+| Country language mapping, translated page and header selector | Controller/Adminhtml/CountryLanguage, translation settings and storefront switcher | [Language setup](docs/languages.md) | French translation and header selection observed; full RTL layout unverified. |
+| Consent, IP storage modes, limits, website roles and expiry | Controller/History/Record.php, Model/History/ConsentPolicy.php, Model/History/WebsiteScope.php and etc/crontab.xml | [Consent and roles](docs/consent.md) | Grant, activity, withdrawal and rate limiting exercised. |
+| Exact search, reveal, masked export, deletion and decisions | Controller/Adminhtml/History, Plugin/HistoryExport.php and Observer/RecordDecision.php | [Visitor records](docs/history-operations.md) | Search pagination exercised. Some historical cross-browser reveal/delete checks failed. |
+| Geographic counts, date filters, safe minimum group and pagination | Controller/Adminhtml/History/Summary.php and view/adminhtml/templates/history/report.phtml | [Geographic report](docs/history.md) | Country map and suppression observed; earlier cross-browser results mixed. |
+| Offline snapshot publication, validation and per-worker lookup | bin/import-history-cities.py and Model/History/OfflineCity.php | [Offline database](docs/offline.md) | An offline consented visit recorded its expected city. |
+| GraphQL routing and same-origin consent adapter | etc/schema.graphqls, Model/Resolver/GetGeoIpRedirections.php and view/frontend/web/js/headless-history.mjs | [Headless integration](docs/headless.md) | Blocked/product queries, no destination, grant, activity and withdrawal exercised. |
+
+The illustrated examples use the module guide’s screenshots and previously captured Admin history screens. The storefront QA reports use disposable geographic fixtures except where specifically identified as live provider observations.
