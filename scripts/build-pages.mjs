@@ -462,6 +462,12 @@ const existingProducts = [
     title: "Magento 2 OTP",
     description: "User guide for configuring and using the Webkul Magento 2 OTP.",
   },
+  {
+    slug: "magento2-mcp",
+    dir: "magento2-mcp",
+    title: "Magento 2 MCP Server & Store Chat Agent",
+    description: "User guide for installing, configuring, and using the Webkul Magento 2 MCP Server & Store Chat Agent.",
+  },
 ];
 
 const discoverProducts = () => {
@@ -550,7 +556,9 @@ const rewriteProductUrls = (dir, slug) => {
     "frontend",
     "credentials",
     "firebase",
-    "cli"
+    "cli",
+    "agents",
+    "developers"
   ].join("|");
 
   const rewriteFile = (file) => {
