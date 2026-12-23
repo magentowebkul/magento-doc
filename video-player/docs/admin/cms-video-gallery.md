@@ -7,7 +7,7 @@ Add the videos to the [Video Library](./video-library.md) before placing a galle
 1. In Admin, go to **Content > Elements > Pages** or **Content > Elements > Blocks**. Edit the page or block that should contain the gallery.
 2. In the content editor, insert a widget and choose **Video Player – Library Gallery**. **Video Player > Menu > Video Widgets** also opens Magento's widget management screen.
 3. Enter an optional **Gallery Heading** and select the **Library Videos** to include.
-4. Insert the widget, save the content and open the page in the target store view. Check that the intended videos appear and that shoppers can open and close the player. If the block is used on several pages, verify each intended placement.
+4. Insert the widget, save the content and open the page in the target store view. Check that the intended videos appear. Select a video’s fullscreen link, start playback, then select **Close video** to return to the page. If the block is used on several pages, verify each intended placement.
 
 ## Create a reusable gallery shortcode
 

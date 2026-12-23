@@ -5,7 +5,7 @@ Offer a file download for an eligible direct-file video. Use media you have perm
 ## Allow downloads
 
 1. Open **Stores > Settings > Configuration > Webkul > Video Player**. In the relevant **Scope**, select **Download** in **Player Options** and click **Save Config**.
-2. Edit the product video under **Catalog > Products > Images and Videos** or set the default while adding the asset in **Video Player > Menu > Video Library**. Select **Allow video downloads** and save.
+2. Edit the product video under **Catalog > Products > Images And Videos** or set the default while adding the asset in **Video Player > Menu > Video Library**. Select **Allow video downloads** and save.
 
 <figure class="guide-figure">
   <a :href="$withBase('/images/current-admin-download-options.webp')" target="_blank" rel="noopener">

@@ -4,7 +4,7 @@ Use **Catalog > Products** to add a video to one product. [Enable the player](./
 
 ## Add a video
 
-1. Go to **Catalog > Products**, find the product by SKU, and open it for editing. Expand **Images and Videos** and click **Add Video**.
+1. Go to **Catalog > Products**, find the product by SKU, and open it for editing. Expand **Images And Videos** and click **Add Video**.
 2. Under **Video source**, choose **Upload** or **Video URL**. To reuse a saved asset, choose **Choose from video library…**, select a video and click **Use this video**. If the picker shows **Already assigned**, edit the existing gallery item.
 3. Enter a **Title** and a short **Description**. For a URL, use **Get Video Information** when available and review the retrieved details.
 4. Under **Preview image**, upload a poster. If you leave the field empty, Magento uses an available video thumbnail or the catalog placeholder. To capture a poster from a video frame, [add the asset in Video Library](./video-library.md#add-and-preview-a-video) and reuse it here.

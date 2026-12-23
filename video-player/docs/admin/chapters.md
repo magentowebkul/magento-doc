@@ -2,7 +2,7 @@
 
 Divide a video into named sections such as setup, first use, and cleaning. Use an eligible video with enough duration for each chapter.
 
-1. In **Catalog > Products > Images and Videos**, add a video and open **Chapters**. You can also define chapters when adding a new video in [Video Library](./video-library.md).
+1. In **Catalog > Products > Images And Videos**, add a video and open **Chapters**. You can also define chapters when adding a new video in [Video Library](./video-library.md).
 2. Click **Add chapter**. Enter **0:00** in **Start time** and a label such as **Setup** in **Chapter title**. Click **Add chapter** again for the next section and enter its actual start time. Use distinct times within the clip. With a library preview, **Add at playhead** uses the current playback time.
 3. Save the video. In **Stores > Settings > Configuration > Webkul > Video Player**, select **Chapters** in **Player Options**. Set **Show Navigation Below Player (New)** if you want a visible navigation panel on a supported player. Click **Save Config**.
 4. On the product, open **Chapters** or **Video chapters** where available. Click a chapter or a timeline marker and check the playback position. If markers are missing, check the times, video source, and store settings.

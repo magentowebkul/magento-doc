@@ -3,9 +3,17 @@
 Add timed text for shoppers who watch without sound or want to search for a moment in a video. Prepare a UTF-8 WebVTT file with a `WEBVTT` header, timestamps, and readable text.
 
 1. For shared language tracks, open **Video Player > Menu > Video Library**, select an uploaded video, and expand **Captions for [video title]**. Pick **Caption language**, select the **Caption file** (up to 1 MB), then click **Add captions** or **Replace captions**. [Manage shared captions](./video-library.md#add-captions-and-a-transcript).
-2. For product-level timed text, open **Catalog > Products > Images and Videos** on the product and use **Captions and Transcript**. The **Import WebVTT captions** control accepts a UTF-8 file up to 60 KB. [Edit product video details](./product-video.md#add-chapters-captions-or-downloads).
+2. For product-level timed text, open **Catalog > Products > Images And Videos** on the product and use **Captions and Transcript**. The **Import WebVTT captions** control accepts a UTF-8 file up to 60 KB. [Edit product video details](./product-video.md#add-chapters-captions-or-downloads).
 3. Open **Stores > Settings > Configuration > Webkul > Video Player**. Under **Gallery and Playback**, turn on **Enable Subtitles and Captions (New)**. Enable **Enable Searchable Transcript (New)** if shoppers should be able to search the text. Click **Save Config**.
-4. Open the assigned product in the affected store view. Start the video and check **CC** and, on supported designs, **Playback settings > Caption settings**. Check the language, size, and background choices. Open **Transcript**, search for a phrase, and select a result to check that playback jumps to the matching time.
+4. Open the assigned product in the affected store view. Start the video and check **CC** and, on supported designs, **Playback settings > Caption settings**. Check the language, size, and background choices. Open **Transcript** under the player. Enter a phrase in **Find words in the transcript** and select a timestamped result. Playback should jump to that time.
+
+
+<figure class="guide-figure">
+  <a :href="$withBase('/images/current-storefront-transcript-search.webp')" target="_blank" rel="noopener">
+    <img :src="$withBase('/images/current-storefront-transcript-search.webp')" alt="Transcript search for first drops with one result at 2:31" loading="lazy">
+  </a>
+  <figcaption>Select a timestamped search result to seek to that moment.</figcaption>
+</figure>
 
 For a short clip that shows an espresso pour, this file lets you test both captions and transcript search.
 
