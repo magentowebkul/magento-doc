@@ -44,6 +44,7 @@ export default defineUserConfig({
     sidebarDepth: 0,
 
     navbar: [
+      { text: "Buy Now",    link: "https://store.webkul.com/magento2-ai-product-recommendation.html" },
       { text: "User Guide", link: "https://webkul.com/blog/guide-for-magento-2-ai-product-recommendation-webkul/" },
       { text: "Support",    link: "https://store.webkul.com/support.html/" },
     ],
