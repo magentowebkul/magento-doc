@@ -19,7 +19,7 @@ export default defineUserConfig({
     ],
     sidebar: [{
       text: 'Out of Stock Notification',
-      children: ['/introduction.html', '/admin/configuration.html', '/admin/restock-demo.html', '/frontend/subscriptions.html']
+      children: ['/introduction.html', '/features.html', '/admin/configuration.html', '/admin/restock-demo.html', '/frontend/subscriptions.html']
     }],
     lastUpdated: false,
     contributors: false,

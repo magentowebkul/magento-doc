@@ -15,6 +15,10 @@ A shopper wants a cup from a matching dinnerware set. The plates are back in sto
 
 The store can [choose who can request alerts](./admin/configuration.md#choose-who-can-request-alerts) for each website. Shoppers can request a stock alert without joining the newsletter. [See how newsletter consent works](./frontend/subscriptions.md#newsletter-consent).
 
+[Follow a stock request from signup to delivery](./features.md) to see how to test each feature and interpret the results.
+
+[Configure minimum stock](./admin/configuration.md#configure-minimum-stock-for-automatic-emails) · [Verify all five stock emails](./admin/restock-demo.md#verify-automatic-emails-in-mailpit) · [Check newsletter consent](./frontend/subscriptions.md#verify-newsletter-consent)
+
 ## Request an alert while browsing
 
 A shopper comparing headphones can buy size S today, but wants size L. When the store lists each size separately, the shopper can enter an email address on the size L card and select **Notify Me** without leaving the category. A confirmation appears in the upper-right corner of the page. Size M stays untouched.
@@ -84,6 +88,10 @@ To check which email went out, open **Out Of Stock Notification > See All Reques
 
 [Configure restock and low-stock emails →](./admin/configuration.md)
 
+## Plan a restock
+
+If shoppers are waiting for different sizes, [compare demand by website and variant](./admin/configuration.md#compare-demand-by-website-and-variant). Use **Pending** to see who is still waiting. On the product edit page, compare recent signups with the full history to see whether demand is growing.
+
 ## Track requests and investigate skipped emails
 
 Use **See All Requests** to filter by product, customer, status or date range. Export selected rows to CSV or send eligible alerts manually. The summary explains which requests Magento skipped and why.
@@ -97,6 +105,8 @@ Two requests can both say **Pending** even when only one is safe to retry. Expan
 [Follow two requests through a retry and check the inbox →](./admin/restock-demo.md#retry-failed-restocks)
 
 ## Manage subscriptions
+
+Customers can request a stock alert from an app and cancel it later in My Account. [Connect your app to the REST API](./frontend/subscriptions.md#manage-alerts-with-rest) to create, list and cancel alerts for the signed-in customer.
 
 Guests can cancel a pending alert from the registration email within 30 days. Opening the link shows a confirmation page. Signed-in shoppers can see request dates and recent cancellations under **My Account > My Out Of Stock Subscriptions**.
 

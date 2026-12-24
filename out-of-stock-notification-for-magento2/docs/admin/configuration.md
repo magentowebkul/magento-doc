@@ -30,7 +30,30 @@ Go to **Stores > Configuration > Webkul > Out Of Stock Notification**. Select th
 | Show Signup on Search Results | No | On sold-out products that match the search. |
 | Show Signup on Related Products | No | In the Related Products section of another product page. |
 
-![Magento Admin showing all four signup locations enabled](../../images/listing-settings.png)
+![The frontend module is enabled with only product page signup selected](../../images/auto-defaults.png)
+
+With **Enable Module on Frontend** set to **No**, the form disappears from all four locations. The product can still be visible if Magento displays unavailable items. Set the switch to **Yes** and enable each location where shoppers should be able to subscribe.
+
+![The same website with product, category, search and related signup enabled](../../images/auto-placements.png)
+
+### Check each location
+
+Use the same unavailable size for each check. Open the product page, its category, a search result and the related section of another product. These are the results for the size M headphones on the test website.
+
+| Setting changed | Product | Category | Search | Related |
+| --- | --- | --- | --- | --- |
+| Frontend disabled, all four locations enabled | Hidden | Hidden | Hidden | Hidden |
+| Only product pages disabled | Hidden | Visible | Visible | Visible |
+| Only category cards disabled | Visible | Hidden | Visible | Visible |
+| Only search disabled | Visible | Visible | Hidden | Visible |
+| Only related products disabled | Visible | Visible | Visible | Hidden |
+| All settings enabled | Visible | Visible | Visible | Visible |
+
+![The sold-out headphones with the frontend module disabled](../../images/disabled-0.png)
+
+![The email field and Notify Me button appear on the same product after enabling signup](../../images/product-enabled.png)
+
+[See the category, search and related product examples](../frontend/subscriptions.md#sign-up-from-a-product-card).
 
 Each switch works independently. For example, enable search and leave category cards off to let shoppers request alerts from a search without adding forms to category pages. Saving a placement change clears Magento’s full-page cache.
 
@@ -92,6 +115,39 @@ Staff with **Send QA Samples** can enter a local address such as `signup@qa.test
 
 Magento writes the confirmation to `0.eml` and the restock message to `1.eml` in `var/notification-qa/signup@qa.test/`. Open these files with an email client. Sending again replaces the pair for that address. No customer subscription is created and the samples never go through SMTP or Mailpit.
 
+## Configure minimum stock for automatic emails
+
+Go to **Stores > Configuration > Webkul > Out Of Stock Notification**. Under **Scope**, select the website that owns the stock requests. Clear **Use Default** beside the values you want to change. In **General Settings**, set **Select Notification Method** to **Auto** and check both sender fields.
+
+Expand **Automatic Restock Batches**. For a quick test on a staging website, use the values below.
+
+![Automatic Restock Batches configured with a minimum of two and one recipient per minute](../../images/auto-restock.png)
+
+| Field | Test value | What it controls |
+| --- | --- | --- |
+| Interval in Minutes | 1 | Check for eligible requests every minute. The default is 15. |
+| Restock Time Zone | Asia/Kolkata | Schedule batches according to the website’s local clock. |
+| Paused Product and Variant IDs | Empty | Allow the test variant to participate in each batch. |
+| Recipients per Variant | 1 | Contact the oldest waiting shopper first. |
+| Child SKU Limits | Empty | Use the website limit for every size. |
+| Minimum Salable Quantity | 2 | Hold the restock email while fewer than two units are available to buy. |
+
+Click **Save Config**. Reopen the same website scope and confirm that **Minimum Salable Quantity** still shows **2**. For a configurable product, check the selected child SKU. Three units on hand with two reserved leave only one available to sell.
+
+On MSI websites this minimum applies to automatic and manual restock delivery. The default of zero still requires enough stock for a valid purchase. Enter a non-negative number with up to four decimal places. Backorder capacity does not count.
+
+### Set a separate low-stock warning
+
+Under **Low Stock Notification Settings**, set **Enable Low Stock Notification** to **Yes**, **Low Stock Quantity** to **1** and **Select Receivers** to **Subscribers**. Save the settings. This warning is triggered by an order that leaves a positive quantity at or below the threshold. Simply editing the quantity in Admin does not test this email.
+
+![The low-stock warning is enabled for subscribers at one remaining unit](../../images/auto-lowstock.png)
+
+Under **Out of stock notification Email Settings**, enable the two new-request messages and check the templates. This lets you verify the shopper’s confirmation and the store’s notification separately.
+
+![New-request email switches and the selected templates in Magento](../../images/auto-emailsettings.png)
+
+[Check every email in the automatic delivery walkthrough](./restock-demo.md#verify-automatic-emails-in-mailpit).
+
 ## Choose automatic or manual delivery
 
 Choose **Auto** to queue eligible alerts for scheduled delivery. Under **Automatic Restock Batches**, set the interval, time zone and any paused IDs for the website. Set **Recipients per Variant** for the website and use **Child SKU Limits** for exceptions. [See the two-batch example](./restock-demo.md#limit-recipients-by-variant). Choose **Manual** if staff need to check a shipment before emailing subscribers.
@@ -105,6 +161,14 @@ On websites using Magento Multi-Source Inventory (MSI), **Minimum Salable Quanti
 For manual delivery, open **Out Of Stock Notification > See All Requests**. Select the requests for the restocked product and choose **Actions > Send Notification**.
 
 ## Review manual sends
+
+While the website used **Manual**, we restocked the size L headphones and ran cron. The request stayed pending. We selected only that shopper’s row in **See All Requests** and chose **Send Notification**.
+
+![One pending request selected for a manual send](../../images/manual-select.png)
+
+Magento reported one sent, zero skipped and zero failed. Mailpit received one restock email for the selected address. The other pending shoppers did not receive an email.
+
+![Magento reports the successful manual delivery above the grid](../../images/manual-success.png)
 
 The summary counts sent, skipped and failed requests. Check the reason before trying again.
 
@@ -179,6 +243,45 @@ In **Out Of Stock Notification > See All Requests**, open **Filters**. Combine I
 
 These labels also appear in My Account and CSV exports. Choose **Export > CSV** to download the filtered rows. Selections across pages and exclusions from **Select All** carry over. Magento prefixes potentially unsafe spreadsheet formulas with an apostrophe.
 
+## Compare demand by website and variant
+
+Which size should you restock first? Open **Out Of Stock Notification > Variant Demand**. The report starts with the variants that have the most pending requests. Each row represents one signup, including requests that shoppers later cancelled.
+
+In this example, size L has variant ID **471**. The **base** website has two pending requests out of four signups. The **test123** website has one pending request out of one signup. Cancelled rows have a blank email address.
+
+![Five requests for size L grouped by demand on two websites](../../images/demand-grid.png)
+
+**Read the totals once per website and variant.** The four rows for **base** each show the same two pending requests. Adding those numbers would count the same requests four times.
+
+### Filter and export requests
+
+1. Click **Filters**. Enter the same number in both **Variant ID** fields to check one size. Choose a **Website Code** to focus on one storefront.
+2. Under **Requested At**, choose the first and last signup dates. Both days are included. The displayed time includes the configured time zone offset.
+3. To find variants with at least two open requests, enter **2** in the **from** field for **Pending per Website and Variant**. You can also filter by total signups, request ID, product name, customer email and status.
+4. Click **Apply Filters**. Choose **Export > CSV** and click **Export** to download the matching rows. Click **Clear all** to remove the filters.
+
+![Variant 471 filtered by website, signup date and demand totals](../../images/demand-filters.png)
+
+Only one shopper signed up on December 23 for this size on **base**. The row still shows two pending requests and four total signups because the date filter controls which requests appear. The totals cover the full history for that website and variant.
+
+![One matching request with two pending and four total signups for the variant](../../images/demand-one.png)
+
+### Check demand while editing a product
+
+Go to **Catalog > Products**, edit a product and expand **Stock notification demand**. For a configurable product, check the variant ID to identify the size or color. The panel appears when there are requests to show.
+
+![Product edit showing size L demand on two websites](../../images/demand-product.png)
+
+| Column | What it counts on the selected website |
+| --- | --- |
+| **Pending** | Requests still waiting for a restock email. |
+| **Signups in the last 30 days** | Requests made in the past 30 days, including those later cancelled. |
+| **All signups including cancellations** | All recorded requests, including notified, sold-out-again and cancelled requests. |
+
+Older requests with no recorded time show **Unknown** and stay out of the 30-day count. Older cancellations without a recorded website appear under **Unknown**.
+
+Staff need **See All Requests** to view demand and **Export Requests** to download it. To send an alert or delete a request, open **See All Requests**.
+
 ## Give staff the right access
 
 Under **System > Permissions > User Roles**, open the role’s resources. Grant **See All Requests** for grid access. Add **Export Requests**, **Send Notifications** or **Delete Requests** only for the tasks that person handles. Sending or deleting without permission returns staff to the grid with a message and leaves requests unchanged.
@@ -187,7 +290,23 @@ To cancel a request, select the row and choose **Actions > Delete Request**. Thi
 
 ## Store languages
 
-The module includes translation files for English (US), German, Spanish, French, Dutch, Brazilian Portuguese and Simplified Chinese. Select the store view’s locale and check the storefront and email templates in that language. The new batch and retry labels currently ship in English.
+The module includes translation files for English (US), German, Spanish, French, Dutch, Brazilian Portuguese and Simplified Chinese. Select the store view’s locale and check the storefront and email templates in that language. All seven dictionaries include batch settings, retry messages, demand labels and cancellation text.
+
+1. In **Stores > Configuration > General > General > Locale Options**, select the store view and set **Locale**. Choose the matching locale code from the table below.
+2. For Admin, open your user account and change **Interface Locale** separately. Check the delivery history and variant demand labels.
+3. After publishing the language assets and refreshing caches, open a private window. Submit an invalid address, then a valid one. Check the message, confirmation email and cancellation page in the same store view.
+
+| Language | Locale code |
+| --- | --- |
+| English (United States) | `en_US` |
+| German | `de_DE` |
+| Spanish | `es_ES` |
+| French | `fr_FR` |
+| Dutch | `nl_NL` |
+| Portuguese (Brazil) | `pt_BR` |
+| Simplified Chinese | `zh_Hans_CN` |
+
+The dictionaries cover the extension’s built-in text. Translate your own CMS instructions, custom button text and edited email templates for each store view. A shared website can have several languages while keeping the same stock requests.
 
 ## If an email is missing
 

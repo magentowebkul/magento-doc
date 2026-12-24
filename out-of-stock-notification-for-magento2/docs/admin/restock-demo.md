@@ -53,7 +53,70 @@ After the test, restore the previous stock and settings. For inherited settings,
 
 During deployment, run `php bin/magento setup:upgrade` to create the dispatch, timestamp and batch tracking tables. Verify that the server runs Magento cron every minute. In the default cron group, look for successful runs of `wk_oosn_restock` in `cron_schedule`. This job uses Magento’s database and needs no separate restock consumer.
 
-In this demonstration, we invoked the Magento job directly at each scheduled time. We verified the pause, delivery and duplicate checks. Automatic server scheduling still needs a separate check.
+The pause example used the job directly. The [Mailpit walkthrough](#verify-automatic-emails-in-mailpit) used Magento’s default cron group with real stock changes and an order.
+
+## Verify automatic emails in Mailpit
+
+Use a test inbox and an unavailable product on a staging website. The example below uses the size M flask, two different shopper addresses and one store address. We set [the minimum stock and batch settings](./configuration.md#configure-minimum-stock-for-automatic-emails) on **Main Website**. The times below are in India Standard Time.
+
+### Check the two signup messages
+
+Submit **Notify Me** once for each address. Leave the newsletter checkbox clear so you can count only stock messages. Filter Mailpit by the test recipients. Look for two signup confirmations and two new-request emails to the store. Both requests should be **Pending**.
+
+![Two customer confirmations and two store notifications in Mailpit](../../images/auto-mail-4.png)
+
+### Follow the automatic batches
+
+Change the stock in Magento and let each scheduled job finish before the next change. No one needs to select **Send Notification** for these batches.
+
+| Time | Salable units | Expected result |
+| --- | --- | --- |
+| 18:39 | 1 | Both requests remain pending because the minimum is two. The inbox still has four messages. |
+| 18:40 | 2 | The first shopper receives a restock email. The second request stays pending because the limit is one recipient per variant. |
+| 18:41 | 2 | The second shopper receives the next restock email. Both requests now show **Notified**. |
+
+![The first batch adds a restock email for the oldest signup](../../images/auto-mail-5.png)
+
+![The second shopper receives a restock email one minute later](../../images/auto-mail-6.png)
+
+### Trigger a low-stock warning with an order
+
+Place a test order for one unit. Check the salable quantity after Magento reserves it. In this example one unit remained and the low-stock threshold was one. The **Subscribers** setting limited the warning to the two registered addresses.
+
+After the queue consumer processes the message, open **See All Requests**. Both rows still show **Notified**. Check **Last Low Stock Email Sent** for the new timestamps.
+
+![The grid shows low-stock email times separately from the restock status](../../images/auto-low-grid.png)
+
+### Confirm the final sellout
+
+For this test we cancelled the local order to release its reservation, then saved the product as out of stock with zero units. Both shoppers received a sold-out-again message. The next cron run sent no duplicates.
+
+![Two sold-out messages, two warnings, two restock alerts and four signup messages in Mailpit](../../images/auto-mail-10.png)
+
+![Both requests now show Sold out again in Magento Admin](../../images/auto-sold-grid.png)
+
+There are **ten stock-related emails**. Each shopper received four messages and the store received two. The ordinary order confirmation went to a separate buyer address and is outside that count.
+
+### Check the product minimum purchase quantity
+
+Open **Catalog > Products**, edit the simple product and choose **Advanced Inventory**. Clear **Use Config Settings** beside **Minimum Qty Allowed in Shopping Cart**, enter **3**, click **Done** and save. Keep **Minimum Salable Quantity** at **2** in the notification settings.
+
+![Advanced Inventory shows a minimum purchase of three units for the flask](../../images/min-inspect.png)
+
+Start a new request while the product is unavailable. At two units we met the alert minimum, but a customer still could not buy the required three. The request remained pending through the scheduled run. At three units the next run sent one restock email. For products sold in multiples, also check the quantity increment.
+
+### Check the workers
+
+The local test ran Magento’s default cron group at minute boundaries and started the database consumer for the queued warning. A store needs a running scheduler and a queue worker for unattended delivery. Check the existing services before starting another worker.
+
+On an isolated test installation, use the following commands from the Magento root. Run the cron command again after the next eligible minute. Start the consumer after a test order has placed a message in the queue.
+
+```bash
+php bin/magento cron:run --group default
+php bin/magento queue:consumers:start outofstocknotification.topic --max-messages=1
+```
+
+The first command runs due jobs in the default group. The second processes one queued message, which can include several recipients. If there is no message, the consumer may wait. Confirm the last successful run of `wk_oosn_restock` in `cron_schedule` and compare it with the website interval.
 
 ## Limit recipients by variant
 
@@ -69,6 +132,39 @@ Suppose three shoppers want size M and two want size L. You want to email two sh
 A website override replaces the entire inherited SKU list. Include any exceptions you want to keep. Unlisted SKUs use the website limit. Both limits require positive whole numbers. To stop automatic alerts for a variant, use its numeric ID in **Paused Product and Variant IDs**. Magento rejects a limit of zero.
 
 Limits apply to automatic restock emails. They do not reserve inventory or restrict manual sends.
+
+## How many emails can one shopper receive
+
+**A shopper can receive several emails in one minute.** Magento applies the recipient limit separately to each website and variant. Each matching request gets its own email. The extension has no setting for a combined hourly or daily limit per email address.
+
+To reproduce this, choose four unavailable variants. Register the same twelve shopper addresses for each one in the same order. This makes 48 pending requests. Disable the two signup emails during this test so the inbox shows only restock notifications.
+
+Set **Interval in Minutes** to **1** and **Recipients per Variant** to **5**. Under **Child SKU Limits**, enter `milton-thermosteel-flip-lid-750ml-cfg-L=4` for the large flask. Use the exact SKU from your catalog. Restock all four variants before the next batch.
+
+![One-minute interval with five recipients per variant and a limit of four for the large flask](../../images/load-settings.png)
+
+### Compare two inboxes
+
+The first shopper was near the front of every queue. In the first minute that shopper received four messages, one for each size of headphones and each size of flask. We also tried 25 repeat signups using the same address in uppercase for the same headphones. They produced no additional requests or emails.
+
+![The first shopper receives four distinct product emails in one batch](../../images/batch-first.png)
+
+The fifth shopper received three messages in the first minute. The large flask had already reached its four-recipient limit. That shopper stayed at the front of the queue for the next minute.
+
+![Three messages for the fifth shopper before the next batch](../../images/batch-fifth-before.png)
+
+![The large flask email arrives in the next minute](../../images/batch-fifth-after.png)
+
+### Count the messages per batch
+
+| Scheduled batch | Three variants limited to five each | Large flask limited to four | Emails sent | Requests left |
+| --- | --- | --- | --- | --- |
+| First minute | 15 | 4 | 19 | 29 |
+| Second minute | 15 | 4 | 19 | 10 |
+| Third minute | 6 | 4 | 10 | 0 |
+| Following minute | 0 | 0 | 0 | 0 |
+
+Lowering **Recipients per Variant** spreads delivery for a popular size across more batches. Increasing the interval spaces those batches farther apart. Neither setting prevents a shopper at the front of several queues from receiving several messages together.
 
 ## Follow five shoppers through two batches
 

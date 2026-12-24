@@ -9,17 +9,27 @@ description: Request an alert from a product card, cancel by email, or check dat
 
 When a store offers **Notify Me** in a category, in search results or under **Related Products**, use the email field on the card for the item you want. Check the product name and size above the field before submitting.
 
+### Category cards
+
+Open the headphones category. Size S is available. For size M, enter an address directly on its card and select **Notify Me**. Leave the newsletter box clear if you only want a stock update. The size L form stays independent.
+
+![Category card signup for the unavailable medium headphones](../../images/card-category.png)
+
 ### Search results
+
+Search for the headphones by name. This shopper chose size L and opted into the newsletter on that specific card.
+
+![A shopper selects the optional newsletter box on the size L search result](../../images/card-search.png)
 
 Select **Notify Me** on the sold-out size. Here the shopper requested size L. The confirmation appears in the upper-right corner of the page. The other sizes keep their own email fields.
 
-![Confirmation in the upper-right corner after a request for size L](../../images/search-alert.png)
+![Confirmation in the upper-right corner after a request for size L](../../images/done-search.png)
 
 ### Related products
 
 You can also request an alert while viewing another item. Here, the shopper is looking at size S and can request size M or L from **Related Products**.
 
-![Related Products with a separate email field for each unavailable size](../../images/listing-related.png)
+![Related Products with a separate email field for each unavailable size](../../images/card-related.png)
 
 ### Choose a size and color
 
@@ -48,6 +58,20 @@ Leave **Subscribe to the newsletter (optional)** unchecked to receive only the s
 To receive newsletters too, enter your email, select the checkbox and click **Notify Me**. If the store sends a confirmation email for the newsletter, follow the link in that email to finish subscribing.
 
 ![Mobile signup with the optional newsletter checkbox selected for size M](../../images/newsletter-consent.png)
+
+### Verify newsletter consent
+
+Use different test addresses for the product, category, search and related forms. Leave the checkbox clear on the category and related cards. Select it on the search card and the product page.
+
+![The shopper opts into the newsletter on the product page](../../images/newsletter-product.png)
+
+In **Marketing > Newsletter Subscribers**, look up each address. On our test store, the two checked addresses became subscribers. The two unchecked addresses received the stock registration email only. The stock alert remains valid in either case.
+
+![Mailpit shows separate newsletter and stock messages for the checked addresses](../../images/subscription-mails.png)
+
+If you already have a pending alert, submitting it again with the box checked does not create a newsletter subscription. Use the store’s newsletter form to subscribe separately.
+
+![Magento explains that the same alert is already pending](../../images/repeat-consent.png)
 
 ### If your request is blocked
 
@@ -94,6 +118,64 @@ Sign in and open **My Account > My Out Of Stock Subscriptions**. The list uses y
 ![Mobile account history with two separate cancellations for variant 454](../../images/guest-history.png)
 
 If you cannot find a request, check the website and email address you used when signing up. A guest can use the registration email link without creating an account.
+
+## Manage alerts with REST
+
+A shopper requests a stock alert in your mobile app and later opens **My Account > My Out Of Stock Subscriptions** on the website. Both show the same request. Cancelling it in either place removes it from the active list in both.
+
+### Request a stock alert
+
+Use the store view for the website where the customer registered. Replace `default` with its store code. Send the customer’s Magento token in the `Authorization` header. Magento takes the recipient address from the signed-in account.
+
+```http
+POST /rest/default/V1/stock-subscriptions/mine
+Authorization: Bearer <customer-token>
+Content-Type: application/json
+
+{"productId": 470}
+```
+
+For one size of a configurable product, send the parent ID as `productId` and the size ID as `childId`. Include `recaptcha` if the website requires verification. [Signup audience rules](../admin/configuration.md#choose-who-can-request-alerts) apply. REST signup leaves newsletter preferences unchanged.
+
+A successful request returns `true`. Repeating an eligible pending request also returns `true` and sends no second registration email.
+
+### Find the request ID
+
+```http
+GET /rest/default/V1/stock-subscriptions/mine?currentPage=1&pageSize=20
+Authorization: Bearer <customer-token>
+```
+
+For example, the size M flask in this guide returned one pending request.
+
+```json
+[{"request_id": 110, "product_id": 470, "status": 0}]
+```
+
+The list starts with the newest request. Page numbers start at 1. The default page size is 20 and the maximum is 100. Stop when a page has fewer items than requested. Status `0` means pending, `1` means notified and `2` means sold out again.
+
+![A pending request for the size M flask in My Account](../../images/rest-account.png)
+
+### Cancel a pending request
+
+Use the **request ID** from the list. In this example, `110` identifies the request and `470` identifies the product. GraphQL returns the same request ID as `entity_id`.
+
+```http
+DELETE /rest/default/V1/stock-subscriptions/mine/110
+Authorization: Bearer <customer-token>
+```
+
+A successful cancellation returns `true`. On the website, select **Delete** and confirm to cancel the same request. Refresh the list after cancelling. A later signup receives a new request ID.
+
+![The cancellation confirmation appears in the upper-right corner](../../images/account-success.png)
+
+![The cancelled flask request in Recent cancellations](../../images/rest-cancelled.png)
+
+| Response | What to check |
+| --- | --- |
+| 400 | Check product availability, variant, signup rules and pagination. If email delivery failed, check the list before retrying. |
+| 401 | Check the customer token and the website where the customer registered. |
+| 404 | Check that the request belongs to this account and is still pending. |
 
 ## GraphQL access
 

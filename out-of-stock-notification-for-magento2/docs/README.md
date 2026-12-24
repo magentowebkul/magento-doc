@@ -60,6 +60,7 @@ actions:
       <p>Choose where Notify Me appears and configure email delivery.</p>
       <nav aria-label="Set up stock alerts">
         <a href="/introduction.html">Introduction</a>
+        <a href="/features.html">Feature guide</a>
         <a href="/admin/configuration.html">Admin settings</a>
         <a href="/admin/configuration.html#choose-who-can-request-alerts">Signup audience</a>
         <a href="/admin/configuration.html#preview-signup-emails">Preview signup emails</a>
@@ -72,8 +73,12 @@ actions:
       </div>
       <p>Schedule batches, pause a product and retry failed emails.</p>
       <nav aria-label="Send restock emails">
+        <a href="/admin/configuration.html#compare-demand-by-website-and-variant">Variant demand</a>
         <a href="/admin/restock-demo.html">Scheduled restock demo</a>
-        <a href="/admin/restock-demo.html#minimum-salable-quantity">Minimum salable quantity</a>
+        <a href="/admin/configuration.html#configure-minimum-stock-for-automatic-emails">Minimum stock settings</a>
+        <a href="/admin/restock-demo.html#verify-automatic-emails-in-mailpit">Verify automatic emails</a>
+        <a href="/admin/restock-demo.html#check-the-product-minimum-purchase-quantity">Minimum order quantity</a>
+        <a href="/admin/restock-demo.html#how-many-emails-can-one-shopper-receive">Emails per shopper</a>
         <a href="/admin/restock-demo.html#retry-failed-restocks">Retry failed restocks</a>
       </nav>
     </div>
@@ -87,6 +92,7 @@ actions:
         <a href="/frontend/subscriptions.html">Customer subscriptions</a>
         <a href="/frontend/subscriptions.html#newsletter-consent">Newsletter consent</a>
         <a href="/frontend/subscriptions.html#cancel-by-email">Cancel by email</a>
+        <a href="/frontend/subscriptions.html#manage-alerts-with-rest">REST subscriptions</a>
         <a href="/frontend/subscriptions.html#review-subscription-history">Subscription history</a>
       </nav>
     </div>
