@@ -19,6 +19,12 @@ const hashSalt = crypto
 
 const products = [
   {
+    slug: "aliexpress-dropship",
+    dir: "aliexpress-dropship",
+    title: "Magento 2 AliExpress Dropship",
+    description: "User guide for connecting AliExpress, importing products, and managing supplier orders in Magento 2.",
+  },
+  {
     slug: "hyva-jewelry-theme",
     dir: "hyva-jewelry-theme",
     title: "Magento 2 Hyvä Jewellery Theme",
@@ -215,6 +221,7 @@ const rewriteProductUrls = (dir, slug) => {
     "workbox",
     "404",
     "features",
+    "setup",
     "usage",
     "configuration"
   ].join("|");
