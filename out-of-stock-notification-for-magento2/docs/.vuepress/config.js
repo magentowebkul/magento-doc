@@ -14,11 +14,12 @@ export default defineUserConfig({
     navbar: [
       { text: 'Stock alerts', link: '/' },
       { text: 'Admin settings', link: '/admin/configuration.html' },
+      { text: 'Restock demo', link: '/admin/restock-demo.html' },
       { text: 'Subscriptions', link: '/frontend/subscriptions.html' }
     ],
     sidebar: [{
       text: 'Out of Stock Notification',
-      children: ['/', '/admin/configuration.html', '/frontend/subscriptions.html']
+      children: ['/', '/admin/configuration.html', '/admin/restock-demo.html', '/frontend/subscriptions.html']
     }],
     lastUpdated: false,
     contributors: false,

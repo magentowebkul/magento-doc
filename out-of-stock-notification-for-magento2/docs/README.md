@@ -35,11 +35,27 @@ In Magento Admin, go to **Stores > Configuration > Webkul > Out Of Stock Notific
 
 ![Enable Module on Frontend set to Yes](../images/enable.png)
 
-Each website can use its own sender name, email address and delivery method. **Auto** sends eligible alerts when stock returns. **Manual** keeps requests pending until an administrator sends them.
+Each website can use its own sender name, email address and delivery method. **Auto** queues requests for scheduled delivery. **Manual** keeps requests pending until an administrator sends them.
 
 ![Website settings for automatic alerts and the sender address](../images/settings.png)
 
 If two websites share inventory, one restock can trigger alerts on both. With separate inventories, each website checks its own stock.
+
+## Schedule alerts and pause a product
+
+By default, Magento checks for eligible restock emails every 15 minutes on a UTC schedule. Each website can choose its own interval and time zone. You can pause one product or variant while the warehouse inspects a shipment. Remove its ID to resume delivery.
+
+Each variant has its own recipient limit. If three shoppers want size M and the limit is two, the first two receive alerts in the first batch. The third waits for the next eligible batch. Size L has its own queue.
+
+[See how five shoppers receive alerts in two batches →](./admin/restock-demo.md#limit-recipients-by-variant)
+
+[Follow the illustrated pause and resume demo →](./admin/restock-demo.md)
+
+## Wait until enough stock is available
+
+If two of three units are reserved, only one remains available to buy. Set **Minimum Salable Quantity** to **2** to hold restock emails until at least two units are available. The setting controls alerts and leaves checkout rules unchanged.
+
+[See how reservations affect restock emails →](./admin/restock-demo.md#minimum-salable-quantity)
 
 ## Warn subscribers when stock runs low
 
@@ -52,6 +68,18 @@ To check which email went out, open **Out Of Stock Notification > See All Reques
 ![Admin requests showing notification status and the Last Low Stock Email Sent column](../images/requests.png)
 
 [Configure restock and low-stock emails →](./admin/configuration.md)
+
+## Track requests and investigate skipped emails
+
+Use **See All Requests** to filter by product, customer, status or date range. Export selected rows to CSV or send eligible alerts manually. The summary explains which requests Magento skipped and why.
+
+[Review request statuses, filters and permissions →](./admin/configuration.md#find-and-export-requests)
+
+## Recover a failed restock email
+
+Two requests can both say **Pending** even when only one is safe to retry. Expand **Delivery History** in the Status column to see which message failed before submission and which might already have reached the mail server.
+
+[Follow two requests through a retry and check the inbox →](./admin/restock-demo.md#retry-failed-restocks)
 
 ## Manage subscriptions
 
