@@ -6,6 +6,24 @@ A shopper wants a cup from a matching dinnerware set. The plates are back in sto
 
 *The shopper can select one item or all out-of-stock options.*
 
+The store can [choose who can request alerts](./docs/admin/configuration.md#choose-who-can-request-alerts) for each website. Shoppers can request a stock alert without joining the newsletter. [See how newsletter consent works](./docs/frontend/subscriptions.md#newsletter-consent).
+
+## Request an alert while browsing
+
+A shopper comparing headphones can buy size S today, but wants size L. When the store lists each size separately, the shopper can enter an email address on the size L card and select **Notify Me** without leaving the category. A confirmation appears in the upper-right corner of the page. Size M stays untouched.
+
+![Headphones in three sizes with Notify Me on the sold-out M and L cards](./images/listing-category.png)
+
+Stores can also show the form in search results and under **Related Products**. For configurable items, shoppers can choose a sold-out size and color directly on the card.
+
+[Choose where Notify Me appears →](./docs/admin/configuration.md#choose-where-notify-me-appears)
+
+[See the mobile search and related product examples →](./docs/frontend/subscriptions.md#sign-up-from-a-product-card)
+
+The store can change the button text and colors, add instructions and ask for an optional name. Staff can check the form and both emails before inviting shoppers to sign up.
+
+[Preview signup emails for a store view →](./docs/admin/configuration.md#preview-signup-emails)
+
 ## What makes a product ready for a restock alert?
 
 Magento checks availability on the website where the shopper signed up. The product type determines which item needs to be available.
@@ -25,11 +43,27 @@ In Magento Admin, go to **Stores > Configuration > Webkul > Out Of Stock Notific
 
 ![Enable Module on Frontend set to Yes](./images/enable.png)
 
-Each website can use its own sender name, email address and delivery method. **Auto** sends eligible alerts when stock returns. **Manual** keeps requests pending until an administrator sends them.
+Each website can use its own sender name, email address and delivery method. **Auto** queues requests for scheduled delivery. **Manual** keeps requests pending until an administrator sends them.
 
 ![Website settings for automatic alerts and the sender address](./images/settings.png)
 
 If two websites share inventory, one restock can trigger alerts on both. With separate inventories, each website checks its own stock.
+
+## Schedule alerts and pause a product
+
+By default, Magento checks for eligible restock emails every 15 minutes on a UTC schedule. Each website can choose its own interval and time zone. You can pause one product or variant while the warehouse inspects a shipment. Remove its ID to resume delivery.
+
+Each variant has its own recipient limit. If three shoppers want size M and the limit is two, the first two receive alerts in the first batch. The third waits for the next eligible batch. Size L has its own queue.
+
+[See how five shoppers receive alerts in two batches →](./docs/admin/restock-demo.md#limit-recipients-by-variant)
+
+[Follow the illustrated pause and resume demo →](./docs/admin/restock-demo.md)
+
+## Wait until enough stock is available
+
+If two of three units are reserved, only one remains available to buy. Set **Minimum Salable Quantity** to **2** to hold restock emails until at least two units are available. The setting controls alerts and leaves checkout rules unchanged.
+
+[See how reservations affect restock emails →](./docs/admin/restock-demo.md#minimum-salable-quantity)
 
 ## Warn subscribers when stock runs low
 
@@ -43,8 +77,24 @@ To check which email went out, open **Out Of Stock Notification > See All Reques
 
 [Configure restock and low-stock emails →](./docs/admin/configuration.md)
 
+## Track requests and investigate skipped emails
+
+Use **See All Requests** to filter by product, customer, status or date range. Export selected rows to CSV or send eligible alerts manually. The summary explains which requests Magento skipped and why.
+
+[Review request statuses, filters and permissions →](./docs/admin/configuration.md#find-and-export-requests)
+
+## Recover a failed restock email
+
+Two requests can both say **Pending** even when only one is safe to retry. Expand **Delivery History** in the Status column to see which message failed before submission and which might already have reached the mail server.
+
+[Follow two requests through a retry and check the inbox →](./docs/admin/restock-demo.md#retry-failed-restocks)
+
 ## Manage subscriptions
 
-Guests can subscribe by email. Signed-in shoppers can open **My Account > My Out Of Stock Subscriptions** to review or remove individual requests. For example, a shopper who finds the cup elsewhere can cancel that alert and keep a request for a matching plate. Stores using GraphQL can offer the same controls in a custom storefront.
+Guests can cancel a pending alert from the registration email within 30 days. Opening the link shows a confirmation page. Signed-in shoppers can see request dates and recent cancellations under **My Account > My Out Of Stock Subscriptions**.
 
-[Explore customer and GraphQL options →](./docs/frontend/subscriptions.md)
+[Cancel an alert by email →](./docs/frontend/subscriptions.md#cancel-by-email)
+
+[Review subscription history →](./docs/frontend/subscriptions.md#review-subscription-history)
+
+[Manage subscriptions with GraphQL →](./docs/frontend/subscriptions.md#graphql-access)

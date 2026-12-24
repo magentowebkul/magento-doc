@@ -72,7 +72,7 @@ Limits apply to automatic restock emails. They do not reserve inventory or restr
 
 ## Follow five shoppers through two batches
 
-In the live test, five shoppers subscribed in the order **M1, L1, M2, L2, M3**. We restocked both sizes and saved each product twice. Magento queued five requests. The tables below show the recorded signup and send times in India Standard Time.
+In the live test, five shoppers subscribed in the order **M1, L1, M2, L2, M3**. We restocked both sizes and saved each product twice. Magento queued five requests. The table shows which shoppers received an alert at each job run. Times are in India Standard Time.
 
 | Job run | Size M | Size L | Still pending |
 | --- | --- | --- | --- |
@@ -80,15 +80,11 @@ In the live test, five shoppers subscribed in the order **M1, L1, M2, L2, M3**. 
 | 13:29, repeated | No new email | No new email | L2 and M3 |
 | 13:30 | M3 | L2 | None |
 
-![Database snapshot after the first batch showing M1, L1 and M2 notified and two requests pending](../../images/variant-first.png)
-
 Magento selects the oldest eligible requests first within each website and variant. Requests without a recorded signup time come first, ordered by request ID. When signup times match, the lower request ID goes first.
 
 ## Verify the second batch
 
 Running the job again in the same minute did not reset either limit. The next scheduled minute allowed the two remaining requests to proceed.
-
-![Second database snapshot showing all five requests notified in two distinct minutes](../../images/variant-second.png)
 
 ![Mailpit filtered to the five restock emails, one for each test address](../../images/variant-mail5.png)
 
@@ -116,12 +112,10 @@ We subscribed to the sold-out size L headphones, restocked three units and reser
 
 | Test step | Salable units | Result |
 | --- | --- | --- |
-| Two of three units reserved | 1 | Request stayed Pending |
+| 13:44 IST, two of three units reserved | 1 | Request stayed Pending |
 | Manual send with the reservation in place | 1 | Magento skipped the request |
-| Reservation released | 3 | The next batch sent one alert |
+| 13:46 IST, reservation released | 3 | The next batch sent one alert |
 | Same batch repeated | 3 | No duplicate email |
-
-![Test data at 13:44 India time shows one salable unit, a minimum of two and a pending alert](../../images/threshold-blocked.png)
 
 The manual send showed **out of stock** even though one unit was available. The product was below the alert minimum. A manual send does not bypass this check.
 
@@ -129,9 +123,9 @@ The manual send showed **out of stock** even though one unit was available. The 
 
 ## Confirm delivery after release
 
-After we released the reservation, three units were available again. At 13:46 India time, the next worker run marked the request **Notified** and cleared its queue entry.
+Releasing the reservation brought the salable quantity back to three, above the minimum of two. At 13:46 India time, Magento marked request 68 **Notified** and cleared its queue entry.
 
-![Test data showing three available units, no reservation and a completed alert](../../images/threshold-sent.png)
+In Mailpit, the shopper received two different messages. The first confirmed the signup. The second announced the restock. Running the same batch again sent no additional email.
 
 ![Mailpit showing one restock email and one signup confirmation for the test shopper](../../images/threshold-inbox.png)
 
