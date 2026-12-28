@@ -6,11 +6,11 @@ Use **Geo Ip → Redirect** for a country or region rule. Use **Geo Ip → Block
 
 Restrict customers based on their country and state from viewing specific products, categories, or URLs.
 
-![Redirect Grid](https://cdnblog.webkul.com/blog/wp-content/uploads/2024/05/magento2-geoip-redirection-1536x861.webp)
+![Redirect Grid](./images/redirect-grid.png)
 
 - Click **Add New** to restrict access to a resource.
 
-![Create Redirect Rule](https://cdnblog.webkul.com/blog/wp-content/uploads/2024/05/magento2-geoip-product-redirect-1-1536x1207.webp)
+![Create Redirect Rule](./images/redirect-form.png)
 - **Status**: Toggle rule status.
 - **Type**: Select *Product*, *Category*, or *URL* restriction.
 - Depending on **Type**, use **Select Product**, **Categories**, or **Url** to identify the restricted page.
@@ -20,11 +20,11 @@ Restrict customers based on their country and state from viewing specific produc
 ## IP addresses
 Redirect visitors with matching IP addresses to a specified landing page.
 
-![Blocked IPs Grid](https://cdnblog.webkul.com/blog/wp-content/uploads/2024/05/magento2-geoip-blocked-ips-1536x848.webp)
+![Blocked IPs Grid](./images/restrict-grid.png)
 
 - Click **Add New** to register a new IP block rule.
 
-![Create Blocked IP Rule](https://cdnblog.webkul.com/blog/wp-content/uploads/2024/05/magento2-geoip-blocked-ip-details-1536x780.webp)
+![Create Blocked IP Rule](./images/restrict-form.png)
 - **Status**: Enable or disable the IP blocking.
 - **Ip Address**: Enter the blacklisted IP addresses (comma-separated).
 - **Redirect To**: The URL where blocked visitors will be redirected (e.g., custom landing page).
