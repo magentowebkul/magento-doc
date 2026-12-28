@@ -43,10 +43,10 @@ In **Stores > Configuration > Webkul > Two Factor Auth**, set **Send Otp Via** t
 3. The customer types or pastes the whole code in **Enter The Auth Code**, then clicks **Submit**.
 4. Upon successful validation, the customer is granted access to their account dashboard.
 
-When the merchant offers [remembered browsers](../security/remembered-browsers.md), the customer can choose the option before submitting the code.
+When the merchant offers [remembered browsers](../security/remembered-browsers.md), the customer can select **Remember browser (7 days)** or **Remember browser (30 days)** before submitting the code.
 
 ![Desktop verification dialog with a single code field and the optional remembered-browser checkbox](/images/otp-desktop.png)
 
 On mobile, submitting an empty field displays a required-field message beneath the input.
 
-![Mobile verification dialog showing the required code message above Submit](/images/otp-mobile-validation.png)
+![Mobile OTP form with required-field feedback and the single-line Remember browser (7 days) option](/images/otp-mobile-validation.png)
