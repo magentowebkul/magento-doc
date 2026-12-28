@@ -7,7 +7,7 @@ For first-time setup, open **Stores → Configuration → Webkul → GeoIp**. Th
 
 Save the configuration, then use **Test Connection**. Direct IPinfo mode tests a fixed public IP address. Google mode tests fixed coordinates. A returned country confirms the provider responded to the test input at the selected scope. Direct IPinfo mode can succeed without a token. To verify the visitor’s destination, continue with [store and currency mappings](./mappings.md).
 
-![Google Api Key and IP Info Access Token fields in the base GeoIp configuration](./images/geoip_setting.png)
+![GeoIp Settings with direct IPinfo mode, store and currency suggestions, and Test Connection](./images/geoip_setting.png)
 
 ## Shopper controls and configuration scope
 
