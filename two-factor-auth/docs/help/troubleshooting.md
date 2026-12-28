@@ -4,6 +4,26 @@ Common questions and resolution steps for **Magento 2 Two Factor Authentication*
 
 ---
 
+## Checking a delivery attempt
+
+For a missing message, first confirm the store's **Send Otp Via** selection and check the provider's delivery history. An accepted request can still fail downstream before the customer receives it.
+
+Starting in **5.0.8**, a Magento developer can enable the optional delivery monitor in a custom module loaded after `Webkul_TwoFactorAuth`. Add this type declaration inside the custom module's `etc/di.xml` configuration and deploy the DI change through the store's normal process.
+
+```xml
+<type name="Webkul\TwoFactorAuth\Model\OtpDelivery">
+    <plugin name="webkul_2fa_delivery_monitor"
+            type="Webkul\TwoFactorAuth\Plugin\Model\DeliveryMonitor"
+            disabled="false"/>
+</type>
+```
+
+Search Magento's configured application log for `Customer verification delivery`. Each entry records only the channel and the dispatch outcome, `accepted` or `failed`. A failed dispatch can also mean the shopper requested another code during the resend delay. The monitor is disabled by default.
+
+For WhatsApp, search for `WhatsApp OTP delivery failed.` and check the provider and reason. A rejected Meta request can also include the HTTP status and numeric Meta error code. Verify the sender account, approved template and language against the [WhatsApp settings](../channels/whatsapp.md).
+
+---
+
 ## Issue 1: SMS OTP is Not Delivered to Customers
 
 ### Probable Causes & Resolution

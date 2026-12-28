@@ -53,3 +53,10 @@ Under **Stores > Configuration > Webkul > Two Factor Auth**:
 5. The session is verified and the customer is logged in.
 
 ![Customer Logged In](/images/image-17.png)
+
+
+## Using another SMS provider
+
+A Magento developer can supply another SMS transport for the **Mobile** channel in version **5.0.8**. Implement `Webkul\TwoFactorAuth\Api\SmsProviderInterface` in a custom module and configure a dependency injection preference for that interface in the custom module's `etc/di.xml`. Load the custom module after `Webkul_TwoFactorAuth`. The default implementation is `Webkul\TwoFactorAuth\Model\TwilioSmsProvider`.
+
+The method `send(string $phone, string $message): bool` receives the destination and the formatted message. Return `true` when the provider accepts the message. Keep `{auth_code}` in the store's **Message** template so the module can insert the code before calling the provider. The same transport serves storefront and API SMS verification. The configuration validator still requires the Twilio SDK when saving **Mobile** as the active channel.

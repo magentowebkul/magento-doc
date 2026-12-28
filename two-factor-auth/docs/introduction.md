@@ -25,7 +25,7 @@ Two-factor authentication can be enforced across two vital storefront entry poin
 - **Trusted IP Whitelisting (Bypass):** Whitelist specific IP addresses or CIDR ranges to allow corporate, testing, or trusted networks to bypass 2FA checks.
 - **Configurable Code Expiry:** Define OTP validity between 60 to 300 seconds.
 - **TOTP Device Reconfiguration:** Customers can update or re-link their Authenticator App QR code directly from their account dashboard after verifying their existing code.
-- **Remembered browsers (5.1.0):** Merchants can offer a 7-day or 30-day window. Customers choose whether to remember their browser at sign-in.
+- **Remembered browsers (5.0.8):** Merchants can offer a 7-day or 30-day window. Customers choose whether to remember their browser at sign-in.
 - **Code entry:** Customers type or paste the whole authentication code into a single field.
 - **Multi-Lingual Ready:** Full translation support for multi-store and localized Magento setups.
 
