@@ -9,11 +9,13 @@ description: Let shoppers request an email for the exact size or item they want,
 
 A shopper wants a cup from a matching dinnerware set. The plates are back in stock, but the cup is still sold out. With **Notify Me**, the shopper can choose the cup and receive an email when it becomes available.
 
+New to the extension? [Check the requirements](./requirements.md), [install the module](./installation.md) and [send a test alert](./activation.md). If your store already collects requests, [review demand](./admin/requests.md) or [investigate an email issue](./help/troubleshooting.md).
+
 ![The shopper has selected Cup and entered an email address next to Notify Me.](../images/notify-me.png)
 
 *The shopper can select one item or all out-of-stock options.*
 
-The store can [choose who can request alerts](./admin/configuration.md#choose-who-can-request-alerts) for each website. Shoppers can request a stock alert without joining the newsletter. [See how newsletter consent works](./frontend/subscriptions.md#newsletter-consent).
+The store can [choose who can request alerts](./admin/signup.md#choose-who-can-request-alerts) for each website. Shoppers can request a stock alert without joining the newsletter. [See how newsletter consent works](./frontend/subscriptions.md#newsletter-consent).
 
 [Follow a stock request from signup to delivery](./features.md) to see how to test each feature and interpret the results.
 
@@ -27,13 +29,13 @@ A shopper comparing headphones can buy size S today, but wants size L. When the 
 
 Stores can also show the form in search results and under **Related Products**. For configurable items, shoppers can choose a sold-out size and color directly on the card.
 
-[Choose where Notify Me appears →](./admin/configuration.md#choose-where-notify-me-appears)
+[Choose where Notify Me appears →](./admin/signup.md#choose-where-notify-me-appears)
 
 [See the mobile search and related product examples →](./frontend/subscriptions.md#sign-up-from-a-product-card)
 
 The store can change the button text and colors, add instructions and ask for an optional name. Staff can check the form and both emails before inviting shoppers to sign up.
 
-[Preview signup emails for a store view →](./admin/configuration.md#preview-signup-emails)
+[Preview signup emails for a store view →](./admin/signup.md#preview-signup-emails)
 
 ## What makes a product ready for a restock alert?
 
@@ -90,13 +92,13 @@ To check which email went out, open **Out Of Stock Notification > See All Reques
 
 ## Plan a restock
 
-If shoppers are waiting for different sizes, [compare demand by website and variant](./admin/configuration.md#compare-demand-by-website-and-variant). Use **Pending** to see who is still waiting. On the product edit page, compare recent signups with the full history to see whether demand is growing.
+If shoppers are waiting for different sizes, [compare demand by website and variant](./admin/requests.md#compare-demand-by-website-and-variant). Use **Pending** to see who is still waiting. On the product edit page, compare recent signups with the full history to see whether demand is growing.
 
 ## Track requests and investigate skipped emails
 
 Use **See All Requests** to filter by product, customer, status or date range. Export selected rows to CSV or send eligible alerts manually. The summary explains which requests Magento skipped and why.
 
-[Review request statuses, filters and permissions →](./admin/configuration.md#find-and-export-requests)
+[Review request statuses, filters and permissions →](./admin/requests.md#find-and-export-requests)
 
 ## Recover a failed restock email
 
@@ -106,7 +108,7 @@ Two requests can both say **Pending** even when only one is safe to retry. Expan
 
 ## Manage subscriptions
 
-Customers can request a stock alert from an app and cancel it later in My Account. [Connect your app to the REST API](./frontend/subscriptions.md#manage-alerts-with-rest) to create, list and cancel alerts for the signed-in customer.
+Customers can request a stock alert from an app and cancel it later in My Account. [Connect your app to the REST API](./frontend/api.md#manage-alerts-with-rest) to create, list and cancel alerts for the signed-in customer.
 
 Guests can cancel a pending alert from the registration email within 30 days. Opening the link shows a confirmation page. Signed-in shoppers can see request dates and recent cancellations under **My Account > My Out Of Stock Subscriptions**.
 
@@ -114,4 +116,4 @@ Guests can cancel a pending alert from the registration email within 30 days. Op
 
 [Review subscription history →](./frontend/subscriptions.md#review-subscription-history)
 
-[Manage subscriptions with GraphQL →](./frontend/subscriptions.md#graphql-access)
+[Manage subscriptions with GraphQL →](./frontend/api.md#graphql-access)

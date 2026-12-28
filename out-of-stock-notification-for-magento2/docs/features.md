@@ -4,7 +4,7 @@ A shopper wants a large flask. Medium is available today, but sending an alert f
 
 For a first test, use a staging store, a test inbox and one unavailable size. Keep a second size available. Record the website code and the two product IDs so you can check which item triggered each message.
 
-The numbers follow the release history. Entries 12–14 covered separate import and preorder extensions and are omitted from this stock notification guide.
+The numbers match the original release entries for stock alerts. For step-by-step setup, start with [your first alert](./activation.md). For help with a specific request, see [troubleshooting](./help/troubleshooting.md).
 
 ## 01 Choose a sender for each website
 
@@ -32,7 +32,7 @@ Sign in with the account that requested the alert and open **My Out Of Stock Sub
 
 ![A shopper checks the product before confirming deletion](../images/account-confirm.png)
 
-For a custom storefront, use the [GraphQL access table](./frontend/subscriptions.md#graphql-access) to choose the appropriate operation for guests, customers and authorized staff.
+For a custom storefront, use the [GraphQL access table](./frontend/api.md#graphql-access) to choose the appropriate operation for guests, customers and authorized staff.
 
 ## 05 Match the product the shopper selected
 
@@ -130,7 +130,7 @@ Try a second configurable product with size listed first. The shopper should sti
 
 Use a CMS block for store-specific instructions. Set the button text and colors, then review any optional name fields on a phone. Keep the message short enough for shoppers to see the email field and action together.
 
-Under **Preview Signup**, choose the store and enter the variant SKU. Review the product and templates before sending samples to the QA inbox. See [preview steps](./admin/configuration.md#preview-signup-emails).
+Under **Preview Signup**, choose the store and enter the variant SKU. Review the product and templates before sending samples to the QA inbox. See [preview steps](./admin/signup.md#preview-signup-emails).
 
 ![Admin preview of the default form and test email for size M](../images/preview-new.png)
 
@@ -160,4 +160,4 @@ A signed-in customer can create, list and cancel requests through REST. Create a
 
 ![The pending size M flask request created through REST](../images/rest-account.png)
 
-Follow the [REST examples](./frontend/subscriptions.md#manage-alerts-with-rest) with the correct store code. When deploying a custom theme, check its form, validation messages and cancellation controls in a browser as well. An API response alone cannot verify the theme.
+Follow the [REST examples](./frontend/api.md#manage-alerts-with-rest) with the correct store code. When deploying a custom theme, check its form, validation messages and cancellation controls in a browser as well. An API response alone cannot verify the theme.
