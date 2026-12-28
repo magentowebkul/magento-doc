@@ -1,47 +1,20 @@
-# Multi-Lingual & i18n Translation
+# Storefront language and translations
 
-The **Magento 2 Two Factor Authentication** extension is built using standard Magento 2 internationalization practices (`__('Text')`), making it translatable into any language for multi-store and regional deployments.
+Set the storefront language under **Stores > Configuration > General > General > Locale Options**. Select the store view, clear the inheritance checkbox if needed, choose **Locale** and select **Save Config**.
 
----
+<img :src="$withBase('/images/image-5.png')" alt="Magento Admin Locale Options showing the Locale field and Save Config button">
 
-## Setting Storefront Locale
+## Translate module phrases
 
-To switch your Magento store view locale:
+The package includes an English dictionary at `i18n/en_US.csv` in the module directory. To translate a storefront theme, put a CSV dictionary in the theme's `i18n` directory, for example `app/design/frontend/Vendor/theme/i18n/fr_FR.csv`.
 
-1. In the Magento Admin Panel, navigate to **Stores > Configuration > General > General**.
-2. Expand the **Locale Options** group.
-3. Deselect **Use system value** for **Locale**.
-4. Choose your desired storefront language/region from the dropdown (e.g., *French (France)*, *German (Germany)*, *Spanish (Spain)*).
-5. Click **Save Config**.
-
-![Locale Options Configuration](/images/image-5.png)
-
----
-
-## Translating Extension Phrases via CSV
-
-To customize strings or translate the module into other languages:
-
-1. Locate the module's i18n directory:
-```text
-app/code/Webkul/TwoFactorAuth/i18n/
-```
-
-2. Inside this folder, you will find `en_US.csv`.
-3. To add a new translation, create a new CSV file corresponding to your target locale code (for example, `fr_FR.csv` for French, `es_ES.csv` for Spanish, `de_DE.csv` for German).
-4. Add the original phrase in the first column and your translation in the second column:
+Use the exact phrase from the template or JavaScript in the first column and the translation in the second. Keep placeholders such as `%1` in the translation.
 
 ```csv
-"Two-Step Authentication","Authentification en deux étapes"
-"Enter Auth Code","Entrez le code d'authentification"
-"Sign In another way","Se connecter d'une autre façon"
-"Backup Code","Code de secours"
-"Your account is locked due to too many failed 2FA attempts.","Votre compte est verrouillé en raison d'un trop grand nombre de tentatives infructueuses."
+"Two-step authentication","Authentification en deux étapes"
+"Enter The Auth Code","Saisissez le code de vérification"
+"Remember browser (%1 days)","Mémoriser ce navigateur pendant %1 jours"
+"Forget browser","Oublier le navigateur"
 ```
 
-5. Save the file and deploy static content:
-
-```bash
-php bin/magento setup:static-content:deploy -f
-php bin/magento cache:flush
-```
+Include the target locale in the store's normal static-content deployment. Refresh the translation cache and verify the labels in that store view.

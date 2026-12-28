@@ -1,49 +1,19 @@
-# Admin Backend Management & Account Unlock
+# Admin customer recovery
 
-Store administrators have complete visibility into each customer's 2FA status, failed verification metrics, lockout state, and backup recovery codes directly from the Magento Admin Panel.
+Open **Customers > All Customers**, edit the customer's record, and open **Two Factor Auth**. This tab appears when the module is enabled. It shows the module's lockout status, failure count and any active backup codes.
 
----
+## Unlock an account
 
-## Accessing Customer 2FA Details
+Under **2FA Account Lockout Status**, check **Account Status** and **Failed Attempts**. The status is **LOCKED** with a remaining time, or **ACTIVE / UNLOCKED**.
 
-1. In the Magento Admin Panel, go to **Customers > All Customers**.
-2. Find the desired customer in the grid and click **Edit**.
-3. In the left navigation menu of the customer edit page, click the **Two Factor Auth** tab.
+When the customer is locked or has failed attempts, use **Unlock 2FA Account** to reset the failure counter and remove the lock. The action requires the **Webkul Two Factor Authentication** permission. The customer can then try signing in again using the store's normal verification flow.
 
-![Admin Customer Two Factor Auth Tab](/images/image-63.png)
+## Generate replacement backup codes
 
----
+If the customer has active codes, the tab lists the remaining codes. When no active codes remain, the tab shows **Generate backup codes**. The **Generate** action uses Magento’s root Admin resource (`Magento_Backend::admin`) and creates 12 replacement codes. The module then attempts to email that set to the customer's registered address.
 
-## 1. Generating Emergency Backup Codes
+If Magento displays **Unable to send mail**, check the active codes in the customer record and the store's email transport. Codes are saved before the email is sent.
 
-When a customer exhausts their 12 backup recovery codes, a notification banner alerts them:
+## Forget a remembered browser
 
-![Backup Codes Exhausted Notification](/images/image-62.png)
-
-An administrator can generate a fresh batch of codes on behalf of the customer:
-
-1. Open **Customers > All Customers > Edit Customer > Two Factor Auth**.
-2. Click the **Generate** button.
-
-![Click Generate Button](/images/image-64.png)
-
-3. A brand-new set of 12 single-use backup codes is instantly generated, shown in the admin panel, and automatically emailed to the customer.
-
-![New Backup Codes Generated](/images/image-65.png)
-
----
-
-## 2. Reviewing Lockout Status & Unlocking Accounts
-
-When brute-force lockout is triggered:
-
-1. Open **Customers > All Customers > Edit Customer > Two Factor Auth**.
-2. Review the account metrics:
-   - **Account Status:** Displays `LOCKED` (along with remaining lock duration) or `ACTIVE / UNLOCKED`.
-   - **Failed Attempts:** Indicates the number of consecutive incorrect 2FA attempts recorded.
-3. To restore customer access immediately without waiting for the timer to expire, click the **Unlock 2FA Account** button.
-4. The lockout status is cleared, the failure counter is reset to zero, and the customer can log in immediately.
-
-## Forget a customer browser
-
-An administrator with **Manage Remembered Customer Browsers** permission can remove an individual browser from the customer's record. See [Remembered browsers](remembered-browsers.md) for the customer and Admin steps.
+To revoke a browser, use **Remembered browsers** on the customer edit page. The role must have customer management access, the **Manage Remembered Customer Browsers** permission and access to the website. The customer can also use **Forget browser** in their own account. See [Remembered browsers](remembered-browsers.md).

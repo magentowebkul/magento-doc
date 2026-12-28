@@ -1,43 +1,23 @@
-# Backup Recovery Codes
+# Backup recovery codes
 
-Backup recovery codes serve as a critical fail-safe recovery channel. If a customer loses their phone, loses access to their authenticator app, or cannot receive an SMS/email OTP, they can enter one of their backup codes to regain account access.
+Backup codes let a customer complete sign-in after entering their password if their usual verification method is unavailable. Each code works once.
 
----
+## Enable backup codes
 
-## Admin Configuration
+Open **Stores > Configuration > Webkul > Two Factor Auth**, enable the storefront module and set **Enable Login Using Backup Codes** to **Yes**. Save the configuration. Backup-code sign-in is off by default.
 
-To enable backup code support:
-1. Navigate to **Stores > Configuration > Webkul > Two Factor Auth**.
-2. Set **Enable Login Using Backup Codes** to **Yes**.
-3. Save the configuration and flush cache.
+## Save the first set
 
-![Enable Backup Codes Setting](/images/image-57.png)
+When a signed-in customer has completed verification and backup codes are enabled, the storefront can display the **Backup Codes** dialog. The first time it does so, the module creates 12 eight-digit codes if the customer has no previous set. Choose **Copy Backup Codes** and store the copy somewhere the customer can access if they lose their primary device.
 
----
+<img :src="$withBase('/images/recovery-mobile-redacted.png')" alt="Mobile Backup Codes dialog with the code digits hidden">
 
-## Code Issuance upon Registration
+The digits are hidden in this screenshot. The storefront shows this dialog once. Email delivery applies to the separate **Generate** action in Magento Admin.
 
-1. When a new customer completes account registration with 2FA enabled, they are issued **12 single-use backup recovery codes**.
+## Use a code
 
-![12 Backup Codes Displayed](/images/image-58.png)
+1. Sign in with the account email and password.
+2. When **Sign in another way** is available, select it and enter one unused backup code.
+3. Select **Submit**. Successful verification consumes that code and clears the customer's remembered browsers.
 
-2. The customer can copy these codes to a secure password manager or physical notebook.
-3. An automated confirmation email containing all 12 backup codes is simultaneously dispatched to their registered email address for safe keeping.
-
-![Backup Codes Email Notification](/images/image-59.png)
-
----
-
-## Logging In Using a Backup Code
-
-1. On the 2FA login verification modal, if the customer is unable to access their primary OTP or authenticator device, they click **Sign In another way**.
-
-![Sign In Another Way](/images/image-60.png)
-
-2. The modal toggles to the backup code entry prompt.
-3. The customer pastes or types any unused backup recovery code.
-
-![Enter Backup Code](/images/image-61.png)
-
-4. Once verified, the customer is granted access.
-5. The used code is immediately invalidated and cannot be reused.
+If the customer uses the last code, the storefront prompts them to contact the store administrator. For the replacement procedure, see [Admin customer recovery](admin-management.md).

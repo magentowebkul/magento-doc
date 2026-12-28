@@ -1,107 +1,33 @@
-# Admin Configuration
+# Admin configuration
 
-Configure two-factor authentication rules, verification channels, account lockout settings, and IP whitelisting in the Magento 2 Admin Panel.
+In Magento Admin, open **Stores > Configuration > Webkul > Two Factor Auth**. The role needs the **Webkul Two Factor Authentication** permission. Select the scope you want to change before saving.
 
----
+## Set the customer policy
 
-## Navigating to Module Settings
+| Setting | Default | What it controls |
+| --- | --- | --- |
+| **Enable Module on Frontend** | No | Enables the module for customer verification. |
+| **Need Auth Code Validation On New Customer Registration** | No | Requires verification for new storefront registrations. |
+| **Need Auth Code Validation On Registered customers** | No | Requires verification when existing customers sign in. |
+| **Enable Login Using Backup Codes** | No | Offers single-use backup codes for eligible customers. |
+| **Remembered browsers** | Ask at every sign-in | At default or website scope, choose whether a customer can remember a browser for 7 or 30 days. Requires the module and registered-customer verification to be enabled. |
+| **Trusted IP Addresses (Whitelist)** | Empty | Addresses or CIDR networks for which the store skips the customer 2FA challenge. Separate entries with commas or new lines. |
+| **Maximum Failed 2FA Attempts** | 3 | Number of failed attempts that triggers the module lock. Set to 0 to turn off this module's lockout. |
+| **Account Lockout Duration (Minutes)** | 15 | Time before the module lock expires. |
+| **Auth Code Expiry** | 60 seconds | Lifetime for delivered codes and email links. Set from 60 to 300 seconds. |
+| **Send Otp Via** | Email | The verification method the merchant selects for the store. |
 
-1. Log in to the Magento Admin Panel.
-2. Go to **Stores > Configuration**.
-3. In the left navigation, click **Webkul > Two Factor Auth**.
+<img :src="$withBase('/images/admin-remembered-browsers.png')" alt="Remembered browsers setting in Magento Admin">
 
-![Admin Configuration Panel](/images/image-6.png)
+## Configure the selected method
 
----
+| Selection in **Send Otp Via** | What to configure |
+| --- | --- |
+| **Mobile** | For the default SMS provider, enter **Auth Id**, **Token**, **Message** and **Sender Number**. The message must include `{auth_code}`. See [Mobile SMS](../channels/mobile-sms.md). |
+| **WhatsApp** | Choose **Twilio** or **Meta Cloud API** and complete that provider's fields. See [WhatsApp authentication](../channels/whatsapp.md). |
+| **Email** | Use the store's transactional email sender to deliver an [email code](../channels/email-otp.md). |
+| **Sending Email Link** | Use the store's transactional email sender to deliver a [verification link](../channels/email-link.md). |
+| **Push Notification** | Enter **Auth JSON File**, **FCM Storage Bucket** and **Measurement Id** at **Default Config**. Supply the Firebase project fields, service account JSON and web push configuration. See [Firebase setup](../setup/firebase-setup.md). |
+| **TOTP/Authenticator** | Set **Title for TOTP Auth** to the issuer name customers should see in their app. The module ships without a prefilled title. See [Authenticator app](../channels/totp-authenticator.md). |
 
-## General Configuration Fields
-
-| Setting | Type / Options | Description | Default |
-| :--- | :--- | :--- | :--- |
-| **Enable Module on Frontend** | Yes / No | Master switch to enable or disable storefront 2FA verification. | `No` |
-| **Need Auth Code Validation On New Customer Registration** | Yes / No | Require 2FA verification during account creation. | `No` |
-| **Need Auth Code Validation On Registered customers** | Yes / No | Require 2FA verification when existing customers sign in. | `No` |
-| **Enable Login Using Backup Codes** | Yes / No | Allows customers to authenticate using 12 single-use recovery codes if primary 2FA is unavailable. | `No` |
-| **Remembered browsers** | Ask at every sign-in / 7 days / 30 days | Offer a customer the option to remember a browser on this website. Requires verification for registered customers. | Ask at every sign-in |
-| **Trusted IP Addresses (Whitelist)** | Textarea | Comma-separated or line-separated list of IPv4 / IPv6 addresses or CIDR subnets (e.g. `115.241.28.98`, `127.0.0.1`, `2405:203:982:7a8::2`, `10.0.0.0/24`) that bypass 2FA. | Empty |
-| **Maximum Failed 2FA Attempts** | Integer | Number of consecutive failed attempts allowed before the account is temporarily locked (e.g. `3`). Set to `0` to disable lockout. | `3` |
-| **Account Lockout Duration (Minutes)** | Integer | Number of minutes the account remains locked upon reaching max failures (e.g. `15`). | `15` |
-| **Auth Code Expiry** | Integer (Seconds) | Lifespan of the OTP code in seconds (must be within **60 to 300 seconds**). | `60` |
-| **Send Otp Via** | Dropdown | Select the active 2FA channel: `Mobile`, `WhatsApp`, `Email`, `Sending Email Link`, `Push Notification`, or `TOTP/Authenticator`. | `Email` |
-| **Title for TOTP Auth** | Text | Displayed issuer name in customer's Authenticator App (e.g., `Webkul`). | `Webkul` |
-
-![Admin 2FA General Settings](/images/image-66.png)
-![Admin 2FA Lockout & Channel Selection](/images/image-67.png)
-
----
-
-## Channel-Specific Settings
-
-Depending on the selection made in **Send Otp Via**, configure the corresponding sub-section below:
-
-### 1. Mobile (Twilio SMS) Settings
-
-When **Send Otp Via** is set to `Mobile`:
-
-![Twilio Mobile Configuration](/images/image-9.png)
-
-- **Auth ID:** Your Twilio Account SID.
-- **Token:** Your Twilio Auth Token.
-- **Message:** Custom SMS template. Use `{auth_code}` as the replacement placeholder (e.g., `Your Auth Code is {auth_code}.`).
-- **Sender Number:** Your registered Twilio phone number in international format.
-
-![Twilio Saved](/images/image-10.png)
-
----
-
-### WhatsApp settings
-
-Select **WhatsApp** and configure either Twilio or Meta Cloud API. See [WhatsApp authentication](../channels/whatsapp.md) for the fields for each provider.
-
-### 2. Email / Email Link Settings
-
-When **Send Otp Via** is set to `Email` or `Sending Email Link`:
-
-![Email Configuration](/images/image-18.png)
-![Email Link Configuration](/images/image-24.png)
-
-The extension utilizes standard Magento transactional email templates to dispatch verification codes or one-click verification magic links.
-
----
-
-### 3. Push Notification (Firebase FCM) Settings
-
-When **Send Otp Via** is set to `Push Notification`:
-
-![Firebase Admin Configuration](/images/image-37.png)
-
-- **Web API Key:** Web API key from Firebase Project Settings.
-- **FCM Auth Domain:** `project-id.firebaseapp.com`.
-- **Firebase Auth JSON File:** Upload your downloaded Service Account `.json` private key file.
-- **FCM Project Id:** Your Firebase project identifier.
-- **FCM Storage Bucket:** `project-id.appspot.com`.
-- **Messaging Sender Id:** Your Firebase Sender ID.
-- **FCM App Id:** Your Firebase Web App ID.
-- **Measurement Id:** Optional Google Analytics Measurement ID.
-- **Public Key:** VAPID Web Push certificate public key.
-
----
-
-### 4. TOTP / Authenticator Settings
-
-When **Send Otp Via** is set to `TOTP/Authenticator`:
-
-![TOTP Configuration](/images/image-43.png)
-
-- **Title for TOTP Auth:** Enter an issuer name that appears in the customer's authenticator app (e.g., `Webkul Two Factor Auth` or your store name).
-
----
-
-## Saving and Applying Changes
-
-After updating your settings:
-1. Click **Save Config** in the top-right corner.
-2. Flush the Magento cache:
-```bash
-php bin/magento cache:flush
-```
+Select **Save Config**. If Magento marks the configuration cache invalid, refresh it in **System > Cache Management**. Test the selected policy on the intended website with a customer account.

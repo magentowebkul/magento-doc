@@ -2,7 +2,7 @@
 
 Customers receive a verification code at their registered WhatsApp number. In **Stores > Configuration > Webkul > Two Factor Auth**, enable the storefront module, choose which customer actions need verification, and set **Send Otp Via** to **WhatsApp**.
 
-![WhatsApp Provider set to Meta Cloud API in Magento Admin](/images/admin-whatsapp-provider.png)
+<img :src="$withBase('/images/admin-whatsapp-provider.png')" alt="WhatsApp Provider set to Meta Cloud API in Magento Admin">
 
 ## Connect Twilio
 

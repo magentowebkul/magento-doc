@@ -1,49 +1,22 @@
-# Twilio Setup for SMS OTP
+# Set up Twilio for SMS or WhatsApp
 
-When using **Mobile** as your two-factor authentication channel, the module uses Twilio to deliver one-time authentication codes directly to customer mobile numbers.
+Twilio is the built-in SMS provider and one of the two WhatsApp providers. Install the SDK for the channel you plan to use. [Channel requirements](/requirements.html)
 
----
+## Connect an SMS sender
 
-## Prerequisites
+1. Open your Twilio Console and locate your **Account SID**, **Auth Token**, and an SMS-capable sender authorized for your destination.
+2. In Magento Admin, open **Stores > Configuration > Webkul > Two Factor Auth**. Enable the storefront module and set **Send Otp Via** to **Mobile**.
+3. Enter the values below and save the configuration.
 
-- An active account on [Twilio](https://www.twilio.com/).
-- A Twilio SMS-enabled phone number.
+| Magento field | Value |
+| --- | --- |
+| **Auth Id** | Twilio Account SID |
+| **Token** | Twilio Auth Token |
+| **Sender Number** | Your Twilio sender number in international format, including the leading `+` and country code |
+| **Message** | The SMS text with the exact placeholder `{auth_code}`, for example `Your verification code is {auth_code}.` |
 
----
+Sign in with a test customer whose account contains a phone number and verify that the received code opens the customer's account. If you use a Twilio trial, check which recipients and destinations your account can message. [Twilio trial restrictions](https://www.twilio.com/docs/messaging/guides/how-to-use-your-free-trial-account)
 
-## Step 1: Create or Sign In to Twilio Account
+## Connect a WhatsApp sender
 
-1. Visit [Twilio](https://www.twilio.com/) and sign in to your console (or click **Sign Up** to create an account).
-
-![Twilio Registration](/images/image-7.png)
-
-2. Complete your email and mobile verification.
-
----
-
-## Step 2: Retrieve API Credentials
-
-From your main Twilio Console dashboard:
-
-1. Locate the **Account Info** section.
-2. Note your **Account SID** (used as **Auth ID** in Magento).
-3. Click the reveal icon to copy your **Auth Token** (used as **Token** in Magento).
-4. Note your **Twilio Phone Number** (used as **Sender Number** in Magento).
-
-![Twilio Dashboard Credentials](/images/image-8.png)
-
----
-
-## Credential Mapping Reference
-
-| Twilio Console Field | Magento Two Factor Auth Setting | Notes |
-| :--- | :--- | :--- |
-| **Account SID** | `Auth ID` | Unique 34-character string starting with `AC` |
-| **Auth Token** | `Token` | Secret 32-character authentication token |
-| **Twilio Phone Number** | `Sender Number` | E.164 formatted sender number (e.g., `+1234567890`) |
-
----
-
-## Next Steps
-
-Once you have gathered these three credentials, proceed to [Admin Configuration](/configuration/admin-config.html) to enter them into Magento and customize your SMS message template.
+Choose **WhatsApp** under **Send Otp Via** and **Twilio** under **WhatsApp Provider**. The module can reuse the SMS account credentials or use a separate Twilio account. Enter the WhatsApp sender and content template in the WhatsApp-specific fields. [WhatsApp authentication](../channels/whatsapp.md)

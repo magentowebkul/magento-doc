@@ -1,75 +1,39 @@
-# Firebase Setup for Web Push Notifications
+# Set up Firebase for push verification
 
-When choosing **Push Notification** as your 2FA verification channel, the extension dispatches real-time OTP popups directly to shoppers' desktop and mobile browsers via Google Firebase Cloud Messaging (FCM).
+The storefront registers the customer's browser for notifications. Magento sends the verification code through the Firebase Cloud Messaging (FCM) HTTP v1 API using a service account. Use a Firebase project that belongs to the store. [FCM HTTP v1 authorization](https://firebase.google.com/docs/cloud-messaging/send/v1-api)
 
----
+## Register the storefront
 
-## Step 1: Create a Project in Firebase Console
+1. Open the [Firebase Console](https://console.firebase.google.com/) and select or create your project.
+2. Open **Project settings > General** and register a **Web app** for the storefront.
+3. Open the app's SDK configuration. In Magento, go to **Stores > Configuration > Webkul > Two Factor Auth**. Choose **Default Config** in the scope selector, enable the module, and select **Push Notification** under **Send Otp Via**. Enter the values from the same Firebase project.
 
-1. Navigate to the [Firebase Console](https://console.firebase.google.com/).
-2. Click **Add project** (or **Get started by setting up a Firebase project**).
+Magento shows **Firebase Auth JSON File**, **FCM Storage Bucket**, and **Measurement Id** only at **Default Config**. Websites and store views inherit those three values.
 
-![Firebase Get Started](/images/image-29.png)
+| Firebase web app value | Magento field |
+| --- | --- |
+| `apiKey` | Web API Key |
+| `authDomain` | FCM Auth Domain |
+| `projectId` | FCM Project Id |
+| `storageBucket` | FCM Storage Bucket |
+| `messagingSenderId` | Messaging Sender Id |
+| `appId` | FCM App Id |
+| `measurementId` | Measurement Id |
 
-3. Enter a descriptive project name (e.g., `M customer 2FA`) and click **Continue**.
+The Magento form requires **Measurement Id**. If the Firebase web app configuration omits it, review the project's Analytics setup before saving.
 
-![Create Firebase Project](/images/image-30.png)
+## Authorize Magento to send notifications
 
-4. Configure Google Analytics settings as needed and click **Continue**.
+1. Enable the Firebase Cloud Messaging API for the project. Use a service account authorized to send messages to that project.
+2. In **Project settings > Service accounts**, generate a private key and download the service account JSON.
+3. Before uploading it, have your hosting team restrict public HTTP access to the module's credential directory under `media/twofactorauth/jsonfile/`. Magento must be able to read the file. Upload it through **Firebase Auth JSON File** in Magento Admin.
 
-![Firebase Analytics Setup](/images/image-31.png)
+## Match the web push keys
 
-5. Select or create an Analytics account, accept terms, and click **Create project**.
+Web push uses a VAPID key pair. In Firebase, open **Project settings > Cloud Messaging > Web configuration > Web Push certificates** and configure the key pair for the project. [Firebase web credentials](https://firebase.google.com/docs/cloud-messaging/js/client)
 
-![Select Analytics Account](/images/image-32.png)
+Enter the public key in the Magento **Public Key** field. In 5.0.8, the browser reads its public key from Magento's deployment configuration. Have the deployment administrator check that `vapid_publickey` and `vapid_privatekey` belong to the pair configured in Firebase. The module can generate a local pair if one is missing. Saving the Admin field alone does not synchronize the two systems.
 
-6. Wait for project provisioning to complete, then click **Continue**.
+## Verify browser enrollment
 
-![Project Ready](/images/image-33.png)
-
----
-
-## Step 2: Retrieve Cloud Messaging Credentials
-
-1. In the left navigation bar, click the **Settings (gear)** icon and choose **Project settings**.
-
-![Project Settings Menu](/images/image-34.png)
-
-2. Navigate to the **Cloud Messaging** tab:
-   - Copy your **Server Key**.
-   - Copy your **Sender ID** (Messaging Sender Id).
-
-![Cloud Messaging Credentials](/images/image-35.png)
-
-3. Under **Web configuration > Web Push certificates**, click **Generate key pair** to generate your **Public Key (VAPID key)**.
-
----
-
-## Step 3: Register Web App & Get Web SDK Config
-
-1. Go to **Project settings > General**.
-2. Under the **Your apps** section, click the **Web icon (`</>`)** to register a new Web App.
-3. Enter an app nickname and click **Register app**.
-4. Firebase displays your web app configuration:
-   - `apiKey` (Web API Key)
-   - `authDomain` (FCM Auth Domain)
-   - `projectId` (FCM Project Id)
-   - `storageBucket` (FCM Storage Bucket)
-   - `messagingSenderId` (Messaging Sender Id)
-   - `appId` (FCM App Id)
-   - `measurementId` (Measurement Id)
-
-![Firebase Web App Credentials](/images/image-36.png)
-
----
-
-## Step 4: Generate Service Account JSON Key
-
-1. In **Project settings**, go to the **Service accounts** tab.
-2. Ensure **Firebase Admin SDK** is selected with Node.js/PHP.
-3. Click **Generate new private key** and confirm by clicking **Generate key**.
-4. Save the downloaded `.json` file securely on your computer. This file will be uploaded under **Firebase Auth JSON File** in Magento Admin configuration.
-
-::: tip HTTPS Requirement
-Browser push notifications and service workers require your storefront to run on a secure HTTPS connection.
-:::
+Save the settings. From the storefront, check that `firebase-messaging-sw.js` loads from the storefront base URL. If your deployment uses a read-only web root, include the module's service worker in the published storefront files. Open the storefront over HTTPS, sign in with a test customer, allow notifications, and confirm that the registered browser receives the verification code.
