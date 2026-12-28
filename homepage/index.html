@@ -49,12 +49,13 @@
         </div>
 
         <aside class="hero-doc-panel" aria-label="Documentation categories">
-          <form class="hero-search" action="/hyva-jewelry-theme/" method="get" role="search">
+          <form class="hero-search" action="#products" method="get" role="search" autocomplete="off">
             <svg class="hero-search-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M10.8 17.6a6.8 6.8 0 1 1 0-13.6 6.8 6.8 0 0 1 0 13.6Zm5.1-1.7 4.1 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            <input type="search" name="q" placeholder="Search documentation..." aria-label="Search documentation">
+            <input id="hero-search-input" type="search" name="q" placeholder="Search documentation..." aria-label="Search documentation">
             <span class="hero-shortcut" aria-hidden="true">⌘ K</span>
+            <div class="hero-search-results" id="hero-search-results" role="listbox" hidden></div>
           </form>
           <div class="hero-categories">
             <p>Categories</p>
@@ -157,6 +158,99 @@
 
   <script>
     document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+    (function () {
+      const form = document.querySelector(".hero-search");
+      const input = document.getElementById("hero-search-input");
+      const resultsEl = document.getElementById("hero-search-results");
+      const cards = Array.from(document.querySelectorAll("#products .grid .card"));
+      if (!form || !input || !resultsEl) return;
+
+      const items = cards.map((card) => ({
+        card,
+        href: card.getAttribute("href") || "#",
+        title: (card.querySelector("strong")?.textContent || "").trim(),
+        desc: (card.querySelector(".card-desc")?.textContent || "").trim(),
+        haystack: `${card.querySelector("strong")?.textContent || ""} ${card.querySelector(".card-desc")?.textContent || ""} ${card.getAttribute("href") || ""}`.toLowerCase(),
+      }));
+
+      const render = (query) => {
+        const q = query.trim().toLowerCase();
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        const matches = terms.length
+          ? items.filter((item) => terms.every((term) => item.haystack.includes(term)))
+          : items;
+
+        items.forEach((item) => {
+          item.card.hidden = terms.length > 0 && !matches.includes(item);
+        });
+
+        if (!terms.length) {
+          resultsEl.hidden = true;
+          resultsEl.textContent = "";
+          return matches;
+        }
+
+        resultsEl.textContent = "";
+        if (!matches.length) {
+          const empty = document.createElement("div");
+          empty.className = "hero-search-empty";
+          empty.textContent = "No matching documentation guides found.";
+          resultsEl.appendChild(empty);
+        } else {
+          matches.slice(0, 8).forEach((item) => {
+            const link = document.createElement("a");
+            link.className = "hero-search-result";
+            link.href = item.href;
+            link.setAttribute("role", "option");
+
+            const title = document.createElement("strong");
+            title.textContent = item.title;
+            const desc = document.createElement("span");
+            desc.textContent = item.desc;
+            link.append(title, desc);
+            resultsEl.appendChild(link);
+          });
+        }
+        resultsEl.hidden = false;
+        return matches;
+      };
+
+      input.addEventListener("input", () => render(input.value));
+      input.addEventListener("focus", () => {
+        if (input.value.trim()) render(input.value);
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const matches = render(input.value);
+        if (input.value.trim() && matches.length) {
+          window.location.href = matches[0].href;
+        } else {
+          document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          input.focus();
+          input.select();
+        } else if (event.key === "Escape") {
+          resultsEl.hidden = true;
+          if (document.activeElement === input && input.value) {
+            input.value = "";
+            render("");
+          }
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!form.contains(event.target)) {
+          resultsEl.hidden = true;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
