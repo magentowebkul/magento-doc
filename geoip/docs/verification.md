@@ -32,3 +32,13 @@ Include the Magento and module versions, storefront theme, store scope, routing 
 ## Save a copy of a walkthrough
 
 Open **More page actions** beside **Copy page**. Select PDF, Word, RTF, HTML, Markdown or plain text to export the current walkthrough. For a directly downloaded PDF, choose **Rasterized** and then **Export PDF**. **Native (vector)** opens the browser print dialog.
+
+## Run browser checks in headless mode
+
+From the GeoIP module checkout, set `LIVE_STOREFRONT_URL` to the sample-data storefront you want to verify. With Playwright and Chrome installed, run the public page checks without opening a browser window:
+
+```sh
+LIVE_HEADLESS=1 playwright test -c tests/live/playwright.config.cjs --project=Chrome public-storefront.spec.cjs
+```
+
+These checks open the home, product, category, customer service and cart pages. The shopping tests cover adding an item to the cart. For the full live suite, including Admin configuration changes, follow the prerequisites in the module’s `ci/README.md` and run one suite at a time.
