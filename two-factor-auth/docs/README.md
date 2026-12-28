@@ -1,7 +1,7 @@
 ---
 home: true
 heroText: Magento 2 Two Factor Authentication
-tagline: Fortify storefront customer accounts with multi-channel two-factor authentication (SMS, Email OTP, Email Link, Browser Push Notifications, and TOTP Authenticator apps) along with single-use backup recovery codes and brute-force protection.
+tagline: Fortify storefront customer accounts with multi-channel two-factor authentication (SMS, WhatsApp, Email OTP, Email Link, Browser Push Notifications, and TOTP Authenticator apps) along with single-use backup recovery codes and brute-force protection.
 actions:
   - text: Start User Guide
     link: /introduction.html
@@ -76,6 +76,7 @@ actions:
 <a href="/configuration/admin-config.html">Admin Configuration</a>
 <a href="/configuration/translation.html">i18n Translation</a>
 <a href="/channels/mobile-sms.html">Mobile SMS (Twilio)</a>
+<a href="/channels/whatsapp.html">WhatsApp</a>
 <a href="/channels/email-otp.html">Email OTP</a>
 <a href="/channels/email-link.html">Email Verification Link</a>
 <a href="/channels/push-notification.html">Browser Push Notification</a>
@@ -90,6 +91,7 @@ actions:
 </div>
 <p>Safeguard user accounts with backup codes, account lockout, IP bypass, and admin management.</p>
 <nav aria-label="Destinations guides">
+<a href="/security/remembered-browsers.html">Remembered Browsers</a>
 <a href="/security/backup-codes.html">12 Backup Recovery Codes</a>
 <a href="/security/lockout-protection.html">Brute-Force & Lockout</a>
 <a href="/security/admin-management.html">Admin Backend Management</a>
