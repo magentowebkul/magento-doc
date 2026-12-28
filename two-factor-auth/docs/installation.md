@@ -64,10 +64,10 @@ In **My Profile > My Purchases**, locate the extension to review your licensed c
 
 ![Marketplace Purchases](/images/image-4.png)
 
-In your Magento root directory, execute:
+For the **5.0.8 Adobe Commerce Marketplace source package**, run the following command in your Magento root directory once the release is available.
 
 ```bash
-composer require webkul/2fa:5.0.5-p1
+composer require webkul/2fa:5.0.8
 ```
 
 When prompted for credentials:
@@ -109,3 +109,11 @@ It should report `Webkul_TwoFactorAuth : Module is enabled`.
 ::: info Next Step
 If you plan to use SMS or Push Notifications, review the [Twilio Setup](/setup/twilio-setup.html) and [Firebase Setup](/setup/firebase-setup.html) guides. Otherwise, proceed directly to [Admin Configuration](/configuration/admin-config.html).
 :::
+
+## Encoded Composer distribution
+
+If your purchase includes the encoded Composer package, configure the repository and credentials supplied with your purchase. Once that distribution is available, install its version from the Magento root directory and run the deployment commands above.
+
+```bash
+composer require webkul/2fa:5.0.8-p1
+```
