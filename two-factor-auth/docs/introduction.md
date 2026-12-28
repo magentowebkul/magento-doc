@@ -12,8 +12,9 @@ Two-factor authentication can be enforced across two vital storefront entry poin
 
 ## Core Capabilities
 
-- **5 Distinct Multi-Channel Verification Methods:**
+- **Six verification methods:**
   - **Mobile (SMS):** Instant OTP sent to customer mobile numbers via Twilio SMS.
+  - **WhatsApp:** Customers receive a verification code through a Twilio or Meta authentication template.
   - **Email ID:** OTP sent directly to the registered customer email address.
   - **Email Verification Link:** Fast, one-click login/registration link sent via email.
   - **Browser Web Push Notifications:** Real-time push notification OTP sent to the customer's desktop or mobile browser via Firebase Cloud Messaging (FCM).
@@ -24,7 +25,8 @@ Two-factor authentication can be enforced across two vital storefront entry poin
 - **Trusted IP Whitelisting (Bypass):** Whitelist specific IP addresses or CIDR ranges to allow corporate, testing, or trusted networks to bypass 2FA checks.
 - **Configurable Code Expiry:** Define OTP validity between 60 to 300 seconds.
 - **TOTP Device Reconfiguration:** Customers can update or re-link their Authenticator App QR code directly from their account dashboard after verifying their existing code.
-- **Seamless Copy-Paste Input:** Customers can paste authentication codes directly into the split or standard input fields.
+- **Remembered browsers (5.1.0):** Merchants can offer a 7-day or 30-day window. Customers choose whether to remember their browser at sign-in.
+- **Code entry:** Customers type or paste the whole authentication code into a single field.
 - **Multi-Lingual Ready:** Full translation support for multi-store and localized Magento setups.
 
 ---
@@ -34,7 +36,7 @@ Two-factor authentication can be enforced across two vital storefront entry poin
 | Benefit | Description |
 | :--- | :--- |
 | **Comprehensive Account Protection** | Eliminates account takeovers even if customer passwords are leaked or compromised. |
-| **Channel Flexibility** | Merchants can choose between SMS, Email, Email Link, Browser Push, or Authenticator App based on their customer demographic and budget. |
+| **Channel Flexibility** | Merchants can choose between SMS, WhatsApp, Email, Email Link, Browser Push, or Authenticator App based on their customer demographic and budget. |
 | **Zero Vendor Lock-in for TOTP** | Google Authenticator / TOTP uses open standards requiring zero per-SMS or per-message fees. |
 | **Automated Lockout Defense** | Thwarts automated credential stuffing attacks by locking user accounts after consecutive failed attempts. |
 | **Seamless Storefront UX** | Works smoothly across standard login forms, AJAX header login popups, and checkout sign-in steps. |

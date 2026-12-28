@@ -43,3 +43,7 @@ When brute-force lockout is triggered:
    - **Failed Attempts:** Indicates the number of consecutive incorrect 2FA attempts recorded.
 3. To restore customer access immediately without waiting for the timer to expire, click the **Unlock 2FA Account** button.
 4. The lockout status is cleared, the failure counter is reset to zero, and the customer can log in immediately.
+
+## Forget a customer browser
+
+An administrator with **Manage Remembered Customer Browsers** permission can remove an individual browser from the customer's record. See [Remembered browsers](remembered-browsers.md) for the customer and Admin steps.

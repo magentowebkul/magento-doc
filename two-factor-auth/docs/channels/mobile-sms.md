@@ -19,7 +19,7 @@ Under **Stores > Configuration > Webkul > Two Factor Auth**:
 
 ## Workflow 1: New Customer Registration
 
-1. The customer visits the store registration page and fills in their personal details, email address, password, and mobile number.
+1. The customer visits the store registration page and fills in their personal details, email address, password, and mobile number. When registration verification is enabled for SMS, a valid, unused phone number with its country code is required. Leaving it blank prompts the customer to complete the field.
 
 ![Customer Registration Form](/images/image-11.png)
 

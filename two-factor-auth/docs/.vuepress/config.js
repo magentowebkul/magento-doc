@@ -77,6 +77,7 @@ export default defineUserConfig({
           collapsible: false,
           children: [
             { text: "SMS Authentication",      link: "/channels/mobile-sms.html" },
+            { text: "WhatsApp", link: "/channels/whatsapp.html" },
             { text: "Email OTP",               link: "/channels/email-otp.html" },
             { text: "Email Verification Link", link: "/channels/email-link.html" },
             { text: "Push Notification",       link: "/channels/push-notification.html" },
@@ -87,6 +88,7 @@ export default defineUserConfig({
           text: "Security & Recovery",
           collapsible: false,
           children: [
+            { text: "Remembered Browsers", link: "/security/remembered-browsers.html" },
             { text: "Backup Recovery Codes",     link: "/security/backup-codes.html" },
             { text: "Brute-Force & Lockout",     link: "/security/lockout-protection.html" },
             { text: "Admin Management & Unlock", link: "/security/admin-management.html" },

@@ -24,11 +24,13 @@ The extension utilizes standard, battle-tested libraries for multi-channel authe
 
 | Channel / Feature | Composer Package | Purpose |
 | :--- | :--- | :--- |
-| **Mobile (SMS)** | `twilio/sdk:^8.6` | Twilio REST API SDK for dispatching SMS verification messages |
+| **Mobile (SMS) or WhatsApp through Twilio** | `twilio/sdk:^8.6` | Twilio REST API SDK for sending SMS or WhatsApp verification messages |
 | **TOTP / Authenticator** | `pragmarx/google2fa` | RFC 6238 Time-Based One-Time Password generation and verification |
 | **TOTP QR Code** | `pragmarx/google2fa-qrcode` | Generating scannable SVG/PNG QR codes for customer enrollment |
 | **Push Notifications** | `minishlink/web-push` | Web Push protocol payload encryption and dispatch |
 | **Google Auth** | `google/auth` | Service account JWT authentication for Firebase Cloud Messaging |
+
+WhatsApp through Meta Cloud API uses the Magento HTTP client and requires no Twilio package.
 
 ### Installing All Dependencies
 
