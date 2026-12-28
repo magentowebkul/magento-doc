@@ -1,119 +1,53 @@
-# Installation Guide
+# Install or upgrade customer two-factor authentication
 
-This guide covers installing the **Magento 2 Two Factor Authentication** extension via direct package upload or via the Magento Marketplace.
+The module is named `Webkul_TwoFactorAuth`. Choose the installation method supplied with your purchase, then complete the Magento deployment steps once. Use one installation location per Magento instance.
 
----
+## Install from the Webkul Store ZIP
 
-## Method 1: Install from Webkul Store Package
+1. Download the extension from your Webkul Store account and extract the ZIP.
+2. Locate the module directory containing `registration.php`, `composer.json` and `etc/module.xml`. In the source distribution, this directory is `src/app/code/Webkul/TwoFactorAuth/`. Some ZIPs open directly at the module directory.
+3. Copy the contents of that directory to `app/code/Webkul/TwoFactorAuth/` in your Magento installation. Confirm that `app/code/Webkul/TwoFactorAuth/registration.php` exists.
+4. Install Webkul Base 4.x from the repository or package supplied with your purchase. A manual copy into `app/code` leaves Composer dependencies for you to install. Add the SDKs for your selected channel from the [requirements table](/requirements.html).
 
-### Step 1: Download Extension
-1. Log in to your [Webkul Store Account](https://store.webkul.com/).
-2. Navigate to **My Account > My Purchased Products**.
-3. Locate **Magento 2 Two Factor Authentication**, verify your order, and download the `.zip` archive.
-4. Extract the `.zip` archive on your local computer.
+## Install through Composer
 
-### Step 2: Upload Files to Server
-Inside the extracted folder, navigate to `src > app`. Copy or upload the `app` folder into your Magento 2 root installation directory:
+Configure the package repository and credentials supplied with your purchase. For an Adobe Commerce Marketplace purchase, use your public access key as the Composer username and your private access key as the password. [Adobe Commerce authentication keys](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/authentication-keys)
 
-![Upload Extension Files](/images/image.png)
+Both distributions use the package name `webkul/2fa`. From the Magento root, run the command matching the version available in your repository.
 
-```text
-<Magento_Root>/
-└── app/
-    └── code/
-        └── Webkul/
-            └── TwoFactorAuth/
-```
+| Distribution | Command |
+| --- | --- |
+| Marketplace source package, version 5.0.8 | `composer require 'webkul/2fa:5.0.8'` |
+| Encoded Composer distribution, version 5.0.8-p1 | `composer require 'webkul/2fa:5.0.8-p1'` |
 
-### Step 3: Run Deployment Commands
-Log in to your Magento server via SSH, navigate to the Magento 2 root folder, and execute:
+Composer resolves Webkul Base. Install the [dependencies for your selected verification channel](/requirements.html) separately.
+
+## Deploy and verify
+
+In your normal deployment workflow, enable the module and apply database updates from the Magento root.
 
 ```bash
-# Install third-party SDK dependencies
-composer require twilio/sdk:^8.6
-composer require pragmarx/google2fa
-composer require pragmarx/google2fa-qrcode
-composer require minishlink/web-push
-composer require google/auth
-
-# Run Magento deployment commands
+php bin/magento module:enable Webkul_Base Webkul_TwoFactorAuth
 php bin/magento setup:upgrade
+```
+
+For production deployments, run dependency injection compilation and deploy static content for your storefront locales as part of your build. For example, for an English (United States) storefront:
+
+```bash
 php bin/magento setup:di:compile
-php bin/magento setup:static-content:deploy -f
-php bin/magento indexer:reindex
-php bin/magento cache:flush
+php bin/magento setup:static-content:deploy en_US
 ```
 
----
-
-## Method 2: Install via Magento Marketplace
-
-### Step 1: Obtain Access Keys
-1. Log in to the [Magento Marketplace](https://commercemarketplace.adobe.com/).
-2. Go to **My Profile > Access Keys** in the **My Products** section.
-
-![Magento Marketplace Access Keys](/images/image-1.png)
-
-3. Copy your **Public Key** and **Private Key**. If no keys exist, click **Create A New Access Key**.
-
-![Copy Access Keys](/images/image-2.png)
-![Create Access Key](/images/image-3.png)
-
-### Step 2: Update composer.json
-In **My Profile > My Purchases**, locate the extension to review your licensed component details.
-
-![Marketplace Purchases](/images/image-4.png)
-
-For the **5.0.8 Adobe Commerce Marketplace source package**, run the following command in your Magento root directory once the release is available.
+Clean the cache and check the installation.
 
 ```bash
-composer require webkul/2fa:5.0.8
-```
-
-When prompted for credentials:
-- **Username:** Paste your **Public Key**
-- **Password:** Paste your **Private Key**
-
-### Step 3: Run Deployment Commands
-Run the dependency installation and Magento compilation commands:
-
-```bash
-composer require twilio/sdk:^8.6
-composer require pragmarx/google2fa
-composer require pragmarx/google2fa-qrcode
-composer require minishlink/web-push
-composer require google/auth
-
-php bin/magento setup:upgrade
-php bin/magento setup:di:compile
-php bin/magento setup:static-content:deploy -f
-php bin/magento indexer:reindex
-php bin/magento cache:flush
-```
-
----
-
-## Verification
-
-To verify that the module is installed and active:
-
-1. Run:
-```bash
+php bin/magento cache:clean
 php bin/magento module:status Webkul_TwoFactorAuth
+php bin/magento setup:db:status
 ```
-It should report `Webkul_TwoFactorAuth : Module is enabled`.
 
-2. Log in to the Magento Admin Panel.
-3. Navigate to **Stores > Configuration > Webkul > Two Factor Auth**. The settings page should be visible and accessible.
+The module should appear as enabled and Magento should report that all modules are up to date. Go to **Stores > Configuration > Webkul > Two Factor Auth** to choose a channel and enable the customer actions that require verification. [Admin configuration](/configuration/admin-config.html)
 
-::: info Next Step
-If you plan to use SMS or Push Notifications, review the [Twilio Setup](/setup/twilio-setup.html) and [Firebase Setup](/setup/firebase-setup.html) guides. Otherwise, proceed directly to [Admin Configuration](/configuration/admin-config.html).
-:::
+## Upgrade an existing installation
 
-## Encoded Composer distribution
-
-If your purchase includes the encoded Composer package, configure the repository and credentials supplied with your purchase. Once that distribution is available, install its version from the Magento root directory and run the deployment commands above.
-
-```bash
-composer require webkul/2fa:5.0.8-p1
-```
+Back up the database and deployment files, update the extension using its existing installation method, and run the deployment steps above. Version 5.0.8 adds storage for remembered browsers. The default asks customers to verify at every sign-in when sign-in verification is enabled. To offer a 7-day or 30-day option, change **Remembered browsers** in Admin. [Remembered browsers](./security/remembered-browsers.md)

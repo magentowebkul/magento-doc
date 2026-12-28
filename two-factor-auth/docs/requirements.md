@@ -1,55 +1,23 @@
-# Requirements & Prerequisites
+# Requirements and prerequisites
 
-Review the system requirements and third-party dependencies before installing **Magento 2 Two Factor Authentication**.
+Version 5.0.8 was tested on Magento Open Source 2.4.8-p5 with PHP 8.4.28 and the Luma storefront, including an upgrade from 5.0.7-p1. For a different Magento release, edition, or storefront theme, confirm compatibility for your deployment. Use the PHP, database, and search engine versions supported by your Magento release. [Adobe Commerce system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements)
 
----
+## Magento modules
 
-## System Requirements
+The package requires `webkul/module-base:^4.0`. Enable `Webkul_Base` with `Webkul_TwoFactorAuth`. The module also declares dependencies on Magento Customer, Integration, and Customer GraphQL. Configure storefront verification over HTTPS. Remembered-browser cookies require HTTPS.
 
-Before proceeding with installation, ensure your environment meets the supported Magento and PHP versions:
+## Choose the dependencies for your channel
 
-| Requirement | Supported Versions | Notes |
-| :--- | :--- | :--- |
-| **Magento Version** | `2.1.0` to `2.4.9` | Compatible with Magento Open Source, Adobe Commerce, and Adobe Commerce Cloud |
-| **PHP Version** | `7.0`, `7.1`, `7.2`, `7.3`, `7.4`, `8.1`, `8.2`, `8.3`, `8.4`, `8.5` | Standard PHP extensions matching target Magento release |
-| **Database** | MySQL `8.0+` / MariaDB `10.4+` | Standard Magento database requirements |
-| **Web Server** | Apache `2.4+` / Nginx `1.18+` | Standard Magento web server configuration |
-| **SSL / HTTPS** | Mandatory for Web Push Notifications | Browser Service Workers (`PushManager`) require a secure HTTPS context |
+Run the applicable Composer command from the Magento root. Composer checks compatibility with your installed PHP and Magento dependencies.
 
----
+| Channel | Composer command | What the merchant needs |
+| --- | --- | --- |
+| Email OTP or email link | No additional SDK | Working transactional email delivery |
+| Mobile using the built-in Twilio provider | `composer require 'twilio/sdk:^8.6'` | Twilio account and SMS-capable sender |
+| Mobile using a custom SMS provider | Follow the provider's installation instructions | An implementation of the module's SMS provider interface |
+| WhatsApp using Twilio | `composer require 'twilio/sdk:^8.6'` | WhatsApp sender and a Twilio content template |
+| WhatsApp using Meta Cloud API | No additional SDK | Meta sender, access token and approved authentication template |
+| TOTP authenticator | `composer require 'pragmarx/google2fa:>=8.0.1' 'pragmarx/google2fa-qrcode:>=3.0.0'` | A customer authenticator app that supports TOTP |
+| Push Notification | `composer require 'minishlink/web-push:^11.0' 'google/auth:1.*'` | Firebase project, service account, HTTPS storefront and browser notification permission |
 
-## Required Composer Packages
-
-The extension utilizes standard, battle-tested libraries for multi-channel authentication. Depending on the verification channels you intend to enable, install the corresponding packages via Composer:
-
-| Channel / Feature | Composer Package | Purpose |
-| :--- | :--- | :--- |
-| **Mobile (SMS) or WhatsApp through Twilio** | `twilio/sdk:^8.6` | Twilio REST API SDK for sending SMS or WhatsApp verification messages |
-| **TOTP / Authenticator** | `pragmarx/google2fa` | RFC 6238 Time-Based One-Time Password generation and verification |
-| **TOTP QR Code** | `pragmarx/google2fa-qrcode` | Generating scannable SVG/PNG QR codes for customer enrollment |
-| **Push Notifications** | `minishlink/web-push` | Web Push protocol payload encryption and dispatch |
-| **Google Auth** | `google/auth` | Service account JWT authentication for Firebase Cloud Messaging |
-
-WhatsApp through Meta Cloud API uses the Magento HTTP client and requires no Twilio package.
-
-### Installing All Dependencies
-
-Run the following Composer command in your Magento 2 root directory:
-
-```bash
-composer require twilio/sdk:^8.6 pragmarx/google2fa pragmarx/google2fa-qrcode minishlink/web-push google/auth
-```
-
----
-
-## Third-Party Service Requirements
-
-Depending on the channels chosen in Magento admin:
-- **Mobile SMS:** An active [Twilio Account](https://www.twilio.com/) with Account SID, Auth Token, and a verified Sender Phone Number.
-- **Push Notifications:** A [Google Firebase Console](https://console.firebase.google.com/) project with Cloud Messaging enabled and a downloaded Service Account JSON key.
-- **Email / Email Link:** Functional Magento transactional email delivery (configured via standard SMTP, SendGrid, Amazon SES, or Mailgun).
-- **TOTP / Authenticator:** No third-party accounts or APIs required. Works natively on device using apps like Google Authenticator or Microsoft Authenticator.
-
-::: info Next Step
-Once your environment is ready, proceed to the [Installation Guide](/installation.html).
-:::
+Continue to the [installation guide](/installation.html).

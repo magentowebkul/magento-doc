@@ -1,41 +1,13 @@
-# Email Verification Link (One-Click)
+# Email verification link
 
-The **Sending Email Link** channel provides a passwordless-style second factor. Instead of copying and entering a 6-digit number, customers click a secure, time-limited verification link sent directly to their inbox.
+Choose **Sending Email Link** under **Stores > Configuration > Webkul > Two Factor Auth > Send Otp Via**. Magento sends the link through the store's transactional email transport. **Auth Code Expiry** sets its lifetime in seconds.
 
----
+## New customer registration
 
-## Configuration
+When registration verification is enabled, the customer enters their registration details, submits the form and opens the message at the address they supplied. Following the valid link completes the module's verification and takes the customer to their account.
 
-In **Stores > Configuration > Webkul > Two Factor Auth**, set **Send Otp Via** to **Sending Email Link**.
+## Existing customer sign-in
 
-![Email Link Configuration](/images/image-24.png)
+The customer enters their account email and password. If the website offers [remembered browsers](../security/remembered-browsers.md), the **Send verification link** dialog lets them select the browser option before requesting the email. Open the link in that same browser to remember it.
 
----
-
-## Workflow 1: New Customer Registration
-
-1. The customer enters their registration details on the storefront and clicks **Create an Account**.
-
-![Customer Account Create](/images/image-25.png)
-
-2. An automated email containing an account activation and verification link is dispatched to the user's email address.
-
-![Email Verification Link](/images/image-26.png)
-
-3. The customer clicks the verification link in their email.
-4. The system validates the signed token, marks the email as verified, and activates the new account.
-
----
-
-## Workflow 2: Existing Customer Login
-
-1. The customer enters their registered email and password on the storefront login page and clicks **Sign In**.
-
-![Login Page](/images/image-27.png)
-
-2. A login confirmation email containing a one-time verification link is sent to the customer's email address.
-
-![Login Verification Email Link](/images/image-28.png)
-
-3. The customer clicks the link in their email message.
-4. The storefront confirms the token and automatically logs the user in.
+A successfully used link is consumed. If a link has expired, request another one and use the latest message. REST and GraphQL customer-token flows use an email code when this storefront channel is selected.

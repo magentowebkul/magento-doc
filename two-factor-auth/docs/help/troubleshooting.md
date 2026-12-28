@@ -24,54 +24,22 @@ For WhatsApp, search for `WhatsApp OTP delivery failed.` and check the provider 
 
 ---
 
-## Issue 1: SMS OTP is Not Delivered to Customers
+## The customer did not receive an SMS
 
-### Probable Causes & Resolution
-1. **Invalid Twilio Credentials:** Verify **Auth ID (Account SID)** and **Token (Auth Token)** under **Stores > Configuration > Webkul > Two Factor Auth**.
-2. **Invalid Sender Number:** Ensure your **Sender Number** in Magento matches your active Twilio phone number in E.164 international format (e.g. `+1234567890`).
-3. **Twilio Trial Account Limitations:** If using a Twilio trial account, SMS messages can only be sent to pre-verified caller IDs in your Twilio Console.
-4. **Missing Twilio Composer SDK:** Ensure `twilio/sdk:^8.6` is installed via Composer:
-   ```bash
-   composer require twilio/sdk:^8.6
-   ```
+For the default Twilio transport, check **Auth Id**, **Token**, **Sender Number** and the customer's number including its country code. Confirm that **Message** includes `{auth_code}`, that the sender can deliver to the destination, and that the required SDK is installed. If the store uses a custom SMS provider, check that provider's setup and delivery history. See [Mobile SMS](../channels/mobile-sms.md).
 
----
+## The account is locked
 
-## Issue 2: Customer Account is Locked
+Check the remaining lock time shown to the customer. An authorized administrator can open **Customers > All Customers**, edit the customer, and review **Two Factor Auth**. If **Unlock 2FA Account** is available, use it to reset the lock. See [Admin customer recovery](../security/admin-management.md).
 
-### Resolution
-1. In Magento Admin, go to **Customers > All Customers** and edit the locked customer.
-2. Select the **Two Factor Auth** tab.
-3. Click **Unlock 2FA Account** to reset failure counters and lift the lockout immediately.
-4. Or wait for the **Account Lockout Duration** timer to expire automatically.
+## The authenticator code is rejected
 
----
+Use the current entry for the correct store and customer. Enter a new code if the displayed one is about to change. If successive codes fail, check the phone's automatic time setting and ask the store operator to check the Magento server's clock. See [Authenticator app](../channels/totp-authenticator.md).
 
-## Issue 3: TOTP Authenticator Code Shows "Invalid Code"
+## A push notification did not appear
 
-### Probable Causes & Resolution
-1. **Server Clock Drift:** The TOTP algorithm (RFC 6238) depends on synchronized system clocks between the server and the customer's smartphone. If your server clock drifts by more than 30–60 seconds, generated codes will be rejected.
-   - Sync your server clock using NTP:
-     ```bash
-     sudo timedatectl set-ntp on
-     sudo systemctl restart systemd-timesyncd
-     ```
-2. **Device Clock Drift:** The customer's smartphone must have "Set time automatically" enabled in date & time settings.
-3. **Expired Time Window:** TOTP codes refresh every 30 seconds. Ensure the customer submits the current rolling code before the timer elapses.
+Verify that the shopper's browser supports notifications on the HTTPS storefront and that the shopper has allowed notifications for that site. Check the Firebase project credentials and browser registration for that account. See [Push notifications](../channels/push-notification.md).
 
----
+## The customer lost access to their primary factor
 
-## Issue 4: Push Notifications Do Not Appear
-
-### Probable Causes & Resolution
-1. **Non-HTTPS Connection:** Push notifications require a secure origin (`https://`). Service workers will not register on insecure HTTP domains.
-2. **Browser Permission Blocked:** If the user previously clicked "Block" on the browser notification prompt, they must go to browser site settings and change the notification permission to "Allow".
-3. **Invalid Firebase Credentials:** Verify your Web API Key, Project ID, App ID, and ensure your Firebase Service Account JSON file is correctly uploaded.
-
----
-
-## Issue 5: Customer Cannot Access OTP (Lost Phone / Broken Device)
-
-### Resolution
-1. The customer can click **Sign In another way** on the 2FA prompt and enter one of their 12 unused single-use **Backup Recovery Codes**.
-2. If the customer does not have any remaining backup codes, the store administrator can generate fresh backup codes from **Customers > All Customers > Edit Customer > Two Factor Auth > Generate**.
+Use **Sign in another way** if an unused backup code is available. If the stored set is exhausted, an administrator can [generate replacement codes](../security/admin-management.md). A successful backup-code sign-in also clears the customer's remembered browsers.

@@ -1,80 +1,18 @@
-# TOTP Authenticator App (Google Authenticator)
+# Authenticator app
 
-Time-based One-Time Password (TOTP) is an industry-standard (RFC 6238) algorithm supported by apps such as Google Authenticator, Microsoft Authenticator, and Authy. It operates entirely offline on the customer's smartphone without relying on cellular networks or SMS delivery.
+In **Stores > Configuration > Webkul > Two Factor Auth**, set **Send Otp Via** to **TOTP/Authenticator**. Enter the store or issuer name in **Title for TOTP Auth** and save the configuration.
 
----
+## Enroll and sign in
 
-## Configuration
+1. When the store first asks the customer to set up an authenticator, use the app's **add account** or scan function to scan the QR code on the storefront.
+2. Enter the current six-digit code for the store. Select **Verify** on the account verification page, or **Submit** in the sign-in dialog.
+3. On subsequent sign-ins that require verification, open the existing entry in the authenticator and enter its current code. The app generates the code locally.
 
-In **Stores > Configuration > Webkul > Two Factor Auth**:
-- Set **Send Otp Via** to `TOTP/Authenticator`.
-- Enter **Title for TOTP Auth** (e.g. `Webkul Two Factor Auth`).
+## Replace an enrolled authenticator
 
-![TOTP Configuration](/images/image-43.png)
+1. Sign in and open **My Account > Two-step authentication**. In **Authenticator app**, select **Update**.
+2. Enter the current authenticator code and select **Submit**.
+3. On **Update an authenticator app**, scan the new QR code in the replacement app. Enter the code it generates and select **Verify**.
+4. Look for **Authenticator app updated successfully.** Replacing the saved factor clears the customer's remembered browsers.
 
----
-
-## Workflow 1: Registration & Initial QR Code Setup
-
-1. The customer enters their registration details on the sign-up page and submits.
-
-![Customer Registration Page](/images/image-44.png)
-
-2. A 2FA modal opens displaying a unique QR code generated specifically for this customer account.
-
-![Scan QR Code Modal](/images/image-45.png)
-
-3. The customer opens Google Authenticator (or any compatible app) on their smartphone and scans the QR code.
-4. The app generates an active 6-digit rolling passcode.
-
-![Google Authenticator App Code](/images/image-46.png)
-
-5. The customer enters the 6-digit passcode into the verification field and clicks **Submit**.
-
-![Submit TOTP Code](/images/image-47.png)
-
-6. Once validated, the authenticator seed is permanently bound to the customer account, and registration completes.
-
----
-
-## Workflow 2: Existing Customer Login
-
-1. The customer enters their email address and password on the storefront login page.
-
-![Customer Login Page](/images/image-48.png)
-![Login Form Filled](/images/image-49.png)
-
-2. The 2FA modal prompts for the 6-digit authenticator code.
-3. The customer opens their Authenticator App to retrieve the current dynamic code.
-
-![Authenticator Code Display](/images/image-50.png)
-
-4. The customer inputs the code on the storefront.
-5. The session is verified and the customer is logged in.
-
-![Customer Dashboard](/images/image-51.png)
-
----
-
-## Re-linking / Updating Authenticator App
-
-If a customer changes their phone or wants to re-enroll their authenticator app:
-
-1. The customer logs in and navigates to **My Account > Two-Step Authentication** in the dashboard left menu.
-
-![Two-Step Authentication Menu](/images/image-52.png)
-![Two-Step Authentication Panel](/images/image-53.png)
-
-2. Click the **Update** button.
-
-![Click Update](/images/image-54.png)
-
-3. For security, the customer must verify their identity by entering their current 6-digit code from the existing authenticator app.
-
-![Enter Existing Code](/images/image-55.png)
-
-4. Once confirmed, a new QR code is displayed.
-
-![Scan New QR Code](/images/image-56.png)
-
-5. The customer scans the new QR code with their new device to complete the transfer.
+If the original authenticator is unavailable, an unused [backup code](../security/backup-codes.md) can complete sign-in when enabled. The **Update** flow still asks for the current authenticator code.

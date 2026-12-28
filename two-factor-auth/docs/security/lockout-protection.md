@@ -1,42 +1,16 @@
-# Brute-Force & Lockout Protection
+# Account lockout and trusted IP addresses
 
-To defend against automated bot attacks, credential stuffing, and dictionary brute-force attempts on 2FA prompts, the module includes configurable lockout protection and trusted IP bypassing.
+Open **Stores > Configuration > Webkul > Two Factor Auth** to set the module's lockout policy for customer sign-in.
 
----
+| Setting | Default | Effect |
+| --- | --- | --- |
+| **Maximum Failed 2FA Attempts** | 3 | Locks the account when its module failure count reaches the threshold. A value of 0 disables this counter's lockout. |
+| **Account Lockout Duration (Minutes)** | 15 | Sets how long the module lock remains in effect. |
 
-## Lockout Protection Configuration
+The module can count failed password sign-ins and incorrect verification codes. Where the sign-in flow reports remaining attempts, the customer sees how many remain. When the threshold is reached, the customer must wait for the lock to expire or contact the store. Magento's native password lockout settings also apply.
 
-Navigate to **Stores > Configuration > Webkul > Two Factor Auth**:
+An authorized administrator can review **2FA Account Lockout Status** and select **Unlock 2FA Account** on the customer record. See [Admin customer recovery](admin-management.md).
 
-- **Maximum Failed 2FA Attempts:** Enter the number of consecutive incorrect code attempts permitted before lockout (e.g. `3`). Enter `0` to disable automatic lockout.
-- **Account Lockout Duration (Minutes):** Enter the duration in minutes for which the customer account remains locked (e.g. `15`).
+## Trusted IP addresses
 
----
-
-## How Lockout & Attempt Warnings Work
-
-1. **Remaining Attempts Warning Modal:**
-   - If a customer enters an incorrect password on the login form or an incorrect 2FA authentication code, a warning modal is triggered on the storefront displaying the remaining attempt count:
-     > *"Invalid login or password. 1 attempt(s) remaining before account lockout."*
-
-   ![Login Failed Remaining Attempts Alert](/images/image-68.png)
-
-2. **Temporary Account Lockout Modal:**
-   - When the user exhausts all permitted attempts (**Maximum Failed 2FA Attempts**), the account is locked immediately for the specified lockout window (**Account Lockout Duration (Minutes)**).
-   - A modal informs the customer:
-     > *"Your account has been temporarily locked due to multiple failed login attempts. Please try again in 15 minutes or contact store administrator."*
-
-   ![Account Locked Modal](/images/image-69.png)
-
-3. **Protection & Recovery:**
-   - During the lockout window, subsequent login or 2FA verification attempts are blocked to neutralize bot-driven credential stuffing and high-speed OTP guessing.
-   - The lock expires automatically once the timer reaches zero, or a store admin can immediately clear the lockout from the backend via the **Unlock 2FA Account** button.
-
----
-
-## Trusted IP Whitelisting (Bypass)
-
-For corporate offices, testing teams, call centers, or developer environments, administrators can bypass 2FA checks based on client IP addresses.
-
-- In the **Trusted IP Addresses (Whitelist)** setting, enter IP addresses or CIDR subnets (e.g. `192.168.1.1`, `10.0.0.0/24`) separated by commas or line breaks.
-- Requests originating from these IP addresses will bypass two-factor authentication prompts entirely.
+Enter individual IPv4 or IPv6 addresses or CIDR networks in **Trusted IP Addresses (Whitelist)**, separated by commas or line breaks. The module compares these entries with the address Magento resolves for the request. A matching address skips the customer 2FA challenge. The customer still signs in using their account credentials.

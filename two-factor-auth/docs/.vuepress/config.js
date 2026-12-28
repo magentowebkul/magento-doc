@@ -40,7 +40,7 @@ export default defineUserConfig({
     contributors: false,
 
     navbar: [
-      { text: "Live Demo", link: "https://webkul.com/blog/magento2-two-factor-authentication/" },
+      { text: "Webkul User Guide", link: "https://webkul.com/blog/magento2-two-factor-authentication/" },
       { text: "Buy Now",   link: "https://store.webkul.com/magento2-two-factor-authentication.html" },
       { text: "Support",   link: "https://webkul.uvdesk.com/" },
     ],
