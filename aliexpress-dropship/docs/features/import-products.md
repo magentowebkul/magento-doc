@@ -17,7 +17,7 @@ After fetching, Magento displays the live product preview right below the form.
 
 1. Review and adjust **Enable Product**, **Attribute Set**, **Product Name**, **Tax Class**, **Categories** (or click **New Category**), **Inventory Source**, and **Description**.
 2. Under **Variants**, select which variants to import and adjust **Selling Price (USD)** if needed.
-3. Click **Import** to queue the product import job.
+3. Click **Import** to queue the product import job (SEO metadata and buyer reviews are imported automatically when enabled in **Import Settings**).
 
 ![Review fetched AliExpress product preview](/images/import-02-import-product-review.webp)
 
