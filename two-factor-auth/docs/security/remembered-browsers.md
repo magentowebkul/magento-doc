@@ -14,7 +14,9 @@ Changing from **30 days** to **7 days** shortens existing entries on that websit
 
 ## Remember a personal browser
 
-Open the storefront over HTTPS. At the verification prompt, select **Remember this browser for 7 days** or **Remember this browser for 30 days**, depending on the store's policy. Enter the authentication code and select **Submit**. The checkbox starts unchecked, so customers using a shared device can leave it clear.
+Open the storefront over HTTPS. At the verification prompt, select **Remember browser (7 days)** or **Remember browser (30 days)**, depending on the store's policy. Enter the authentication code and select **Submit**. The checkbox starts unchecked. Select it only on a personal device.
+
+![OTP verification on desktop with the unchecked Remember browser (7 days) option above Submit](/images/otp-desktop.png)
 
 ## Forget a browser
 
