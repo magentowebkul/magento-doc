@@ -33,6 +33,8 @@ Save your settings in **Default Config** first, or switch **Scope** to a specifi
 
 1. Set **Default Category** and **Profit Margin (%)** (use `0` for no margin).
 2. Choose **Default Product Status** (preselected for Admin and Chrome extension imports; defaults to **Disabled**).
+3. Optionally set **Default Product Weight** (fallback when AliExpress does not return a weight) and **Default Quantity Cap** (maximum imported quantity per variant, capped by live supplier stock).
+4. Enable **Import SEO Meta Data** (default **Yes**) to auto-fill `meta_title`, `meta_keyword`, and `meta_description`, and **Import Product Reviews** (default **No**) to import available buyer reviews.
 
 ![Import Settings configuration](/images/admin-03-config-import-settings.webp)
 
@@ -40,6 +42,7 @@ Save your settings in **Default Config** first, or switch **Scope** to a specifi
 
 1. **Place AliExpress Orders at Storefront Checkout** — set to **Yes** to create unpaid supplier orders automatically at checkout, or **No** to place them later from Admin.
 2. **Update Price and Stock on Add to Cart** — refreshes stock and updates selling price when supplier cost changes.
+3. **Sync Stock & Price via Cron** — enable hourly background sync (`Cron Sync Batch Size` defaults to `50` variants per run per website) while keeping manual prices untouched unless supplier cost changes.
 
 ![Order Handling configuration](/images/admin-04-config-order-handling.webp)
 
