@@ -115,5 +115,5 @@ If you plan to use SMS or Push Notifications, review the [Twilio Setup](/setup/t
 If your purchase includes the encoded Composer package, configure the repository and credentials supplied with your purchase. Once that distribution is available, install its version from the Magento root directory and run the deployment commands above.
 
 ```bash
-composer require webkul/2fa:5.0.8-p1
+composer require webkul/2fa:5.0.8
 ```
